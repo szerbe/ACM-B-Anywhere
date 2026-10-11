@@ -2,8 +2,25 @@ import requests
 import bs4
 import json
 import re
+from pathlib import Path
 
-# Scrapes data from the entire OCCT website and saves it in the routes folder
+parentDir = Path(__file__).resolve().parent.parent
+# Stores the map from the names in the schedule to the route names
+aliasMap = {'Depart Union': 'University Union', 'Floral & Main': 'Floral Ave & Main St', 'Main & Murray': 'Murray Street', 'Arrive UDC': 'University Downtown Center', 'Depart UDC': 'University Downtown Center', 'Arrive BU': 'University Union', 'Riverside & Columbus': 'Columbus Place', 'Leroy & Murray': 'Murray Street', 'None': 'University Union', 'Conklin & S Washington St.': 'South Washington Street', 'Tompkins & Conklin': 'Tompkins St & Conklin Av', 'BC Junction': 'BC Junction / Henry & Chenango Streets', 'Depart Mohawk': 'Mohawk', 'UClub': 'UClub / University Plaza (Bus Shelter)', 'Washington & Lehigh': 'Washington Dr & Lehigh Av', 'ITC': 'Innovative Technologies Complex (ITC)', 'Meadows & Hayes': 'Hayes', 'Arrive Mohawk': 'Mohawk', 'Leaves Mohawk': 'Mohawk', 'Returns to Lower Campus': 'Hinman / Academic A', 'Town Square Mall / Walmart': 'Walmart / Town Square Mall Stop #2', 'Arrive Union': 'University Union'}
+
+# Scrapes the entire OCCT website and stores routes as .json files
+def scrapeOCCT():
+    baseURL = "https://occtransport.org/"
+    webpage = bs4.BeautifulSoup(requests.get(baseURL + "index.html").text, 'html.parser')
+    routes = webpage.find("div", class_="route-grid")
+    for route in routes.find_all("a"):
+        routeName = str(route.find("span", class_="route-row-name").string)
+        print("Scraping", routeName)
+        if routeName not in ("Downtown Express", "ITC-Campus Shuttle", "Residential-ITC-UClub"):
+            scrapeOCCTPage(baseURL + route['href'])
+
+        print(aliasMap)
+
 
 # Scrapes the schedule data from an OCCT url and stores in .json files
 def scrapeOCCTPage(url):
@@ -25,9 +42,10 @@ def scrapeOCCTPage(url):
         writeData(title + " Inbound", "OCCT", inMaps[0], inMaps[1])
         writeData(title + " Outbound", "OCCT", outMaps[0], outMaps[1])
 
+
 # Write the data to a .json file in a nice format
 def writeData(title, source, weekdays, weekends):
-    with open("../Routes/"+title+".json", 'w') as file:
+    with open(str(parentDir)+"/Routes/"+title+".json", 'w') as file:
         data = {
             "Route Name": title,
             "Source": source,
@@ -35,6 +53,7 @@ def writeData(title, source, weekdays, weekends):
             "Weekends": weekends
         }
         json.dump(data, file, indent=4)
+
 
 # Scrapes the info from a given section of an OCCT webpage
 def scrapeOCCTSection(info):
@@ -53,30 +72,37 @@ def scrapeOCCTSection(info):
     headers = scheduleInfo.find("thead").find_all("th")
     for i in range(len(headers)):
         stop = str(headers[i].string)
-        if stop not in weekdayMap:
-            columnToStop[i] = input("Need mapping for " + stop + ": ")
-            if columnToStop[i] not in weekdayMap:
-                weekdayMap[columnToStop[i]] = []
-                weekendMap[columnToStop[i]] = []
-        else:
+        if stop in weekdayMap:
             columnToStop[i] = stop
+        elif stop in aliasMap:
+            columnToStop[i] = aliasMap[stop]
+        else:
+            columnToStop[i] = input("Need mapping for " + stop + ": ")
+            aliasMap[stop] = columnToStop[i]
+
+        if columnToStop[i] not in weekdayMap:
+            weekdayMap[columnToStop[i]] = []
+            weekendMap[columnToStop[i]] = []
 
     # Add time data for weekdays
-    dataRows = scheduleInfo.find("tbody").find_all('tr')
-    for row in dataRows:
-        timeData = row.find_all('td')
-        for i in range(len(timeData)):
-            weekdayMap[columnToStop[i]].append(timeData[i].find(string = True, recursive = False).strip())
+    if scheduleInfo is not None:
+        dataRows = scheduleInfo.find("tbody").find_all('tr')
+        for row in dataRows:
+            timeData = row.find_all('td')
+            for i in range(len(timeData)):
+                weekdayMap[columnToStop[i]].append(timeData[i].find(string = True, recursive = False).strip())
 
     # Add time data for weekends
     scheduleInfo = info.find("div", id=re.compile(r"-wkn$")).find("table", class_="sched-table")
-    dataRows = scheduleInfo.find("tbody").find_all('tr')
-    for row in dataRows:
-        timeData = row.find_all('td')
-        for i in range(len(timeData)):
-            weekendMap[columnToStop[i]].append(timeData[i].find(string = True, recursive = False).strip())
+    if scheduleInfo is not None:
+        dataRows = scheduleInfo.find("tbody").find_all('tr')
+        for row in dataRows:
+            timeData = row.find_all('td')
+            for i in range(len(timeData)):
+                weekendMap[columnToStop[i]].append(timeData[i].find(string = True, recursive = False).strip())
 
     return [weekdayMap, weekendMap]
+
 
 # Combines two maps into one
 def combineMaps(map1, map2):
@@ -90,4 +116,6 @@ def combineMaps(map1, map2):
             outMap[key] = map2[key]
     return outMap
 
-print(scrapeOCCTPage("https://occtransport.org/routes/ms.html"))
+
+#scrapeOCCTPage("https://occtransport.org/routes/udc.html")
+scrapeOCCT()
