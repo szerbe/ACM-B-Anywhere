@@ -80,7 +80,58 @@
             "10:10 PM"
         ]
     },
-    "Weekends": {
+    "Saturday": {
+        "University Union": [
+            "10:35 AM",
+            "11:40 AM",
+            "1:40 PM",
+            "3:30 PM",
+            "6:15 PM",
+            "8:15 PM"
+        ],
+        "Physical Facilities": [],
+        "Bunn Hill / Bunn Hill Access Rd": [],
+        "Baker Street": [],
+        "Albert Street": [],
+        "St Charles Street": [],
+        "Baldwin Street": [],
+        "Pharmacy School": [
+            "10:44 AM",
+            "11:49 AM",
+            "1:49 PM",
+            "3:39 PM",
+            "6:24 PM",
+            "8:24 PM"
+        ],
+        "Nursing School": [],
+        "Lester Avenue": [],
+        "Gannett Building": [],
+        "Helen Street": [],
+        "Schiller Street": [],
+        "Clarke Street": [],
+        "Cedar Street": [],
+        "Arthur Street": [],
+        "Murray Street": [
+            "10:53 AM",
+            "11:58 AM",
+            "1:58 PM",
+            "3:48 PM",
+            "6:33 PM",
+            "8:33 PM"
+        ],
+        "Oak Street & Seminary Ave": [],
+        "Oak & Leroy Streets": [],
+        "Visions Memorial Arena": [],
+        "University Downtown Center": [
+            "11:05 AM",
+            "12:10 PM",
+            "2:10 PM",
+            "4:00 PM",
+            "6:45 PM",
+            "8:45 PM"
+        ]
+    },
+    "Sunday": {
         "University Union": [
             "10:35 AM",
             "11:40 AM",

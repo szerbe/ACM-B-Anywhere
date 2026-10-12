@@ -43,7 +43,11 @@
             "8:45 PM"
         ]
     },
-    "Weekends": {
+    "Saturday": {
+        "University Union": [],
+        "University Downtown Center": []
+    },
+    "Sunday": {
         "University Union": [],
         "University Downtown Center": []
     }

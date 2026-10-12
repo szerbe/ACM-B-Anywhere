@@ -42,7 +42,12 @@
             "9:00 PM"
         ]
     },
-    "Weekends": {
+    "Saturday": {
+        "University Downtown Center": [],
+        "Academic A / Hinman": [],
+        "University Union": []
+    },
+    "Sunday": {
         "University Downtown Center": [],
         "Academic A / Hinman": [],
         "University Union": []

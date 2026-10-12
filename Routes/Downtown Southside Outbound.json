@@ -69,7 +69,60 @@
             "10:00 PM"
         ]
     },
-    "Weekends": {
+    "Saturday": {
+        "University Union": [
+            "10:15 AM",
+            "12:40 PM",
+            "2:40 PM",
+            "5:15 PM",
+            "7:10 PM",
+            "9:35 PM"
+        ],
+        "South Washington Street": [
+            "10:18 AM",
+            "12:43 PM",
+            "2:43 PM",
+            "5:18 PM",
+            "7:13 PM",
+            "9:38 PM"
+        ],
+        "Tremont Avenue": [],
+        "Livingston Street": [],
+        "Park Diner - High Street": [],
+        "Telegraph Street": [],
+        "Alfred Street": [],
+        "Tompkins St & Conklin Av": [
+            "10:25 AM",
+            "12:50 PM",
+            "2:50 PM",
+            "5:25 PM",
+            "7:20 PM",
+            "9:45 PM"
+        ],
+        "Jackson Street": [],
+        "Webster Street": [],
+        "Henry & Liberty Streets": [],
+        "Mirabito Stadium / Henry & Fayette Streets": [],
+        "BC Junction / Henry & Chenango Streets": [
+            "10:30 AM",
+            "12:55 PM",
+            "2:55 PM",
+            "5:30 PM",
+            "7:25 PM",
+            "9:50 PM"
+        ],
+        "Henry & Water Streets": [],
+        "Hawley & Court Streets": [],
+        "University Downtown Center": [
+            "10:40 AM",
+            "1:05 PM",
+            "3:05 PM",
+            "5:40 PM",
+            "7:35 PM",
+            "10:00 PM"
+        ]
+    },
+    "Sunday": {
         "University Union": [
             "10:15 AM",
             "12:40 PM",
