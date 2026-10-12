@@ -33,24 +33,25 @@ def scrapeOCCTPage(url):
     # If the route is one-way
     if info.find("div", id="reg-out") is None: 
         maps = scrapeOCCTSection(info)
-        writeData(title, "OCCT", maps[0], maps[1])
+        writeData(title, "OCCT", maps[0], maps[1], maps[2])
 
     # If there is both outbound and inbound
     else:
         outMaps = scrapeOCCTSection(info.find("div", id="reg-out"))
         inMaps = scrapeOCCTSection(info.find("div", id="reg-in"))
-        writeData(title + " Inbound", "OCCT", inMaps[0], inMaps[1])
-        writeData(title + " Outbound", "OCCT", outMaps[0], outMaps[1])
+        writeData(title + " Inbound", "OCCT", inMaps[0], inMaps[1], inMaps[2])
+        writeData(title + " Outbound", "OCCT", outMaps[0], outMaps[1], outMaps[2])
 
 
 # Write the data to a .json file in a nice format
-def writeData(title, source, weekdays, weekends):
+def writeData(title, source, weekdays, saturday, sunday):
     with open(str(parentDir)+"/Routes/"+title+".json", 'w') as file:
         data = {
             "Route Name": title,
             "Source": source,
             "Weekdays": weekdays,
-            "Weekends": weekends
+            "Saturday": saturday,
+            "Sunday": sunday
         }
         json.dump(data, file, indent=4)
 
@@ -101,7 +102,7 @@ def scrapeOCCTSection(info):
             for i in range(len(timeData)):
                 weekendMap[columnToStop[i]].append(timeData[i].find(string = True, recursive = False).strip())
 
-    return [weekdayMap, weekendMap]
+    return [weekdayMap, weekendMap, weekendMap]
 
 
 # Combines two maps into one
