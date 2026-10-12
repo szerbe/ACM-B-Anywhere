@@ -45,7 +45,7 @@ def scrapeOCCTPage(url):
 
 # Write the data to a .json file in a nice format
 def writeData(title, source, weekdays, saturday, sunday):
-    with open(str(parentDir)+"/Routes/"+title+".json", 'w') as file:
+    with open(str(parentDir)+"/OCCTRoutes/"+title+".json", 'w') as file:
         data = {
             "Route Name": title,
             "Source": source,
