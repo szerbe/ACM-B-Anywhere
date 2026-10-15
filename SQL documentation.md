@@ -1,3 +1,10 @@
 This file contains the documentation for how SQL is used.
-
 We're using SQL Lite
+sandbox.db is a sandbox database for testing SQL
+main.db is the main database. It contains the following tables:
+Routes: contains all of the routes
+    Columns: Name, Abbv, Host, ID
+Stops: contains all of the bus stops and their locations, but not when the busses visit each stop
+    Columns: Name, Lat, Long, ID
+Trips: contains the info about when the bus visits each stop
+    Columns: Stop_ID, Time, Route_ID
