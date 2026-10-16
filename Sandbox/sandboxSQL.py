@@ -1,7 +1,7 @@
 #code based off https://www.youtube.com/watch?v=IzzHfZ9BqKw
 import sqlite3
 
-connection = sqlite3.connect("SQL database/sandbox.db")
+connection = sqlite3.connect("sandbox.db")
 cursor = connection.cursor()
 def SQL_update(command: str, data: list):
     output = cursor.execute(command, data)
