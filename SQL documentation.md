@@ -1,6 +1,5 @@
 This file contains the documentation for how SQL is used.
 We're using SQL Lite
-sandbox.db is a sandbox database for testing SQL
 main.db is the main database. It contains the following tables:
 Routes: contains all of the routes and their colors
     Columns: Name, Abbv, Host, ID, Red, Green, Blue
