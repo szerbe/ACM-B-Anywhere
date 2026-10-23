@@ -1,0 +1,39 @@
+{
+    "Route Name": "Downtown Center\u2013Leroy St Late Nite Inbound",
+    "Source": "OCCT",
+    "Schedule": {
+        "State & Hawley Streets": [
+            "1:10 AM",
+            "1:35 AM",
+            "2:30 AM",
+            "3:25 AM"
+        ],
+        "Leroy & Front Streets": [],
+        "Murray Street": [
+            "1:13 AM",
+            "1:38 AM",
+            "2:33 AM",
+            "3:28 AM"
+        ],
+        "Chestnut Street": [],
+        "Laurel Avenue": [],
+        "Leroy & Beethoven Streets": [
+            "1:19 AM",
+            "1:44 AM",
+            "2:39 AM",
+            "3:34 AM"
+        ],
+        "Riverside Dr & Beethoven St": [],
+        "Margaret Street": [],
+        "Columbus Place": [],
+        "Elfred Street": [],
+        "Ethel Street": [],
+        "Hinman / Academic A": [],
+        "University Union": [
+            "1:29 AM",
+            "1:54 AM",
+            "2:49 AM",
+            "3:44 AM"
+        ]
+    }
+}

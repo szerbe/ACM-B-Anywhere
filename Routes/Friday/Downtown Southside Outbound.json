@@ -1,0 +1,72 @@
+{
+    "Route Name": "Downtown Southside Outbound",
+    "Source": "OCCT",
+    "Schedule": {
+        "University Union": [
+            "9:55 AM",
+            "11:05 AM",
+            "12:05 PM",
+            "1:35 PM",
+            "3:40 PM",
+            "5:30 PM",
+            "6:40 PM",
+            "8:00 PM",
+            "9:35 PM"
+        ],
+        "South Washington Street": [
+            "10:03 AM",
+            "11:13 AM",
+            "12:13 PM",
+            "1:43 PM",
+            "3:48 PM",
+            "5:38 PM",
+            "6:48 PM",
+            "8:08 PM",
+            "9:43 PM"
+        ],
+        "Tremont Avenue": [],
+        "Livingston Street": [],
+        "Park Diner - High Street": [],
+        "Telegraph Street": [],
+        "Alfred Street": [],
+        "Tompkins St & Conklin Av": [
+            "10:06 AM",
+            "11:16 AM",
+            "12:16 PM",
+            "1:46 PM",
+            "3:51 PM",
+            "5:41 PM",
+            "6:51 PM",
+            "8:11 PM",
+            "9:46 PM"
+        ],
+        "Jackson Street": [],
+        "Webster Street": [],
+        "Henry & Liberty Streets": [],
+        "Mirabito Stadium / Henry & Fayette Streets": [],
+        "BC Junction / Henry & Chenango Streets": [
+            "10:10 AM",
+            "11:20 AM",
+            "12:20 PM",
+            "1:50 PM",
+            "3:55 PM",
+            "5:45 PM",
+            "6:55 PM",
+            "8:15 PM",
+            "9:50 PM"
+        ],
+        "Henry & Water Streets": [],
+        "Hawley & Court Streets": [],
+        "University Downtown Center": [
+            "10:20 AM",
+            "11:30 AM",
+            "12:28 PM",
+            "1:58 PM",
+            "4:05 PM",
+            "5:55 PM",
+            "7:05 PM",
+            "8:25 PM",
+            "10:00 PM"
+        ]
+    }
+}
