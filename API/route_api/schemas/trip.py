@@ -7,10 +7,11 @@ from typing import Optional
 class TripRequest(BaseModel):
     # Supports either a typed campus building name or live GPS coordinates from the phone
     user_location_name: Optional[str] = None  # e.g., "Mohawk"
+    #should we have preplanned locations from them to select from if they don't want to share location services?
     user_lat: Optional[float] = None
     user_long: Optional[float] = None
     
-    destination_name: str  # e.g., "Walmart" or "Barber Shop"
+    destination_name: str  # the address
     dest_lat: Optional[float] = None
     dest_long: Optional[float] = None
 
@@ -20,3 +21,4 @@ class TripResponse(BaseModel):
     route_name: str
     pickup_time: str
     eta: str
+    available_buses: list = []

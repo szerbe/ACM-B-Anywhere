@@ -1,5 +1,6 @@
 #Jean Luc 10/20
 #What it does: Handles the GPS math. It uses the Haversine formula to compute physical distances between coordinates, allowing you to match a user's phone location to the closest physical bus stop in your data.
+#
 import math
 
 def calculate_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> float:

@@ -1,5 +1,7 @@
 #Jean Luc 10/20
-#
+#Description: Houses the core routing and pathfinding algorithms for the OCCT bus service.
+# It takes resolved pickup and drop-off bus stops, determines the appropriate operating 
+# bus route connecting them, and calculates schedule metrics such as pickup time and arrival ETA.
 from datetime import datetime
 
 def get_next_bus_time(stop_name: str, route_schedule: dict) -> str:
