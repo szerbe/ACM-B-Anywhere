@@ -2,21 +2,21 @@
 import sqlite3
 import json
 from utils import *
+from database_funcs import *
 
 connection = sqlite3.connect("main.db")
 cursor = connection.cursor()
 
 #acceptable values for db_name: "Stops", "Routes", "Trips"
-
 def get_database(db_name: str) -> list[tuple]:
-    #raise Exception("Unfinished")
+    validate_db_name(db_name)
     cursor.execute("SELECT * FROM "+ db_name)
     return cursor.fetchall()
 #return a list.
 #each element in the list corresponds to a column.
 #For that element, that value corresponds to the longest string in the column.
 def get_max_col_length(db_name: str) -> list[int]:
-    #raise Exception("Unfinished")
+    validate_db_name(db_name)
     cols = get_columns(db_name)
     m_list = list()
     for col in cols:
@@ -27,6 +27,7 @@ def get_max_col_length(db_name: str) -> list[int]:
     return m_list
 # get a list of columns from the "Stops" table
 def get_columns(db_name: str) -> list[str]:
+    validate_db_name(db_name)
     cols = cursor.execute("SELECT name FROM pragma_table_info('" + db_name + "')")
     cols_l = list()
     for col in cols: #"col" is a list containing only one element. This loop exists to get rid of the extra parenthesis and commas.
