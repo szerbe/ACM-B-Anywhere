@@ -2,7 +2,6 @@
 import sqlite3
 import json
 from pathlib import Path
-from utils import *
 from SQL_injection_guard import *
 
 if not (Path("main.db").exists()):
@@ -36,10 +35,15 @@ def get_columns(db_name: str) -> list[str]:
     for col in cols: #"col" is a list containing only one element. This loop exists to get rid of the extra parenthesis and commas.
         cols_l.append(col[0])
     return cols_l
+#todo fix sql injection vulnerability
+def get_rows(db_name: str, field_name: str, field_value: str) -> list:
+    validate_db_field_name(db_name, field_name)
+    cursor.execute("SELECT * FROM " + db_name + " WHERE " + field_name + "=" + field_value)
+
 
 #print(get_database("Stops"))
-print_list_of_tuples_on_separate_lines(get_database("Stops"))
-print(type(get_database("Stops")))
-print(get_max_col_length("Stops"))
-print(get_columns("Stops"))
-print(type(get_columns("Stops")))
+# print_list_of_tuples_on_separate_lines(get_database("Stops"))
+# print(type(get_database("Stops")))
+# print(get_max_col_length("Stops"))
+print(get_columns("stOps"))
+# print(type(get_columns("Stops")))

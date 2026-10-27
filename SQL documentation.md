@@ -7,3 +7,6 @@ Stops: contains all of the bus stops and their locations, but not when the busse
     Columns: Name, Lat, Long, ID
 Trips: contains the info about when the bus visits each stop
     Columns: Stop_ID, Time, Route_ID
+
+
+Note: whenever you add a column or table, add it to the list in SQL_injection_guard.py

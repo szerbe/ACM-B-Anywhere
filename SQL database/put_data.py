@@ -24,7 +24,11 @@ def import_stops(path_to_json: str):
 
 
 #import_stops("../Routes/Friday/Campus Shuttle.json")
-d = list(cursor.execute("SELECT * FROM stops WHERE Name='Mohawk';"))
-e = list(cursor.execute("SELECT * FROM stops WHERE Name='Mohwk';"))
+cursor.execute("SELECT * FROM stops WHERE Name='Mohawk';")
+d = cursor.fetchall()
+cursor.execute("SELECT * FROM stops WHERE Name='Mohwk';")
+e = cursor.fetchall()
+# d = list(cursor.execute("SELECT * FROM stops WHERE Name='Mohawk';"))
+# e = list(cursor.execute("SELECT * FROM stops WHERE Name='Mohwk';"))
 print(d)
 print(e)
