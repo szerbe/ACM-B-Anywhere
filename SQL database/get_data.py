@@ -8,7 +8,7 @@ cursor = connection.cursor()
 
 #acceptable values for db_name: "Stops", "Routes", "Trips"
 
-def get_database(db_name: str):
+def get_database(db_name: str) -> list[tuple]:
     #raise Exception("Unfinished")
     cursor.execute("SELECT * FROM "+ db_name)
     return cursor.fetchall()
@@ -34,7 +34,7 @@ def get_columns(db_name: str) -> list[str]:
     return cols_l
 
 #print(get_database("Stops"))
-#print('\n'.join(get_database("Stops")))
+print_list_of_tuples_on_separate_lines(get_database("Stops"))
 print(type(get_database("Stops")))
 print(get_max_col_length("Stops"))
 print(get_columns("Stops"))
