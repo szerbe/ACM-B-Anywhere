@@ -3,8 +3,8 @@ import sqlite3
 import os
 
 # Automatically find the database file relative to this file's location
-# Change "transit.db" to the real file name of your SQLite database
-DB_PATH = os.path.join(os.path.dirname(__file__), "..", "transit.db")
+# Go up three directories from API/route_api/services/ to reach the root folder, then into "SQL database"
+DB_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "..", "SQL database", "main.db")
 
 def get_all_stops_from_db():
     """

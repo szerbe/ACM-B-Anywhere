@@ -19,7 +19,7 @@ def home():
     return {"Message": "Bus API is running successfully!"}
 
 @app.post("/plan-trip", response_model=TripResponse)
-def plan_trip_endpoint(request: TripRequest):
+def plan_trip_endpoint(request: TripRequest, trip_date: str = None):
     # 1. Resolve user starting location (Checks if they typed a building name, otherwise uses phone GPS)
     if request.user_location_name and request.user_location_name.lower() in CAMPUS_BUILDINGS:
         bldg = CAMPUS_BUILDINGS[request.user_location_name.lower()]
