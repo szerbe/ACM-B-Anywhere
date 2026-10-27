@@ -1,18 +1,15 @@
 #query data from the database
-import sqlite3
-import json
-from pathlib import Path
+#import sqlite3
 from SQL_injection_guard import *
+from database_funcs import *
 
-if not (Path("main.db").exists()):
-    raise FileNotFoundError#prevent the program from creating a new empty main.db file if it doesn't exist
-connection = sqlite3.connect("main.db")
+connection = open_connection()
 cursor = connection.cursor()
 
 #acceptable values for db_name: "Stops", "Routes", "Trips"
 def get_database(db_name: str) -> list[tuple]:
     validate_db_name(db_name)
-    cursor.execute("SELECT * FROM "+ db_name)
+    cursor.execute(f"SELECT * FROM {db_name}")
     return cursor.fetchall()
 #return a list.
 #each element in the list corresponds to a column.
@@ -22,7 +19,7 @@ def get_max_col_length(db_name: str) -> list[int]:
     cols = get_columns(db_name)
     m_list = list()
     for col in cols:
-        cursor.execute("SELECT MAX(LENGTH(" + col + ")) AS Max_Length_String FROM " + db_name)
+        cursor.execute(f"SELECT MAX(LENGTH({col})) AS Max_Length_String FROM {db_name}")
         m_list.append(cursor.fetchone()[0])#put values in the list
         if not m_list[-1]:
             m_list[-1] = 0#replace None with 0
@@ -30,20 +27,30 @@ def get_max_col_length(db_name: str) -> list[int]:
 # get a list of columns from the "Stops" table
 def get_columns(db_name: str) -> list[str]:
     validate_db_name(db_name)
-    cols = cursor.execute("SELECT name FROM pragma_table_info('" + db_name + "')")
+    cols = cursor.execute(f"SELECT name FROM pragma_table_info('{db_name}')")
     cols_l = list()
     for col in cols: #"col" is a list containing only one element. This loop exists to get rid of the extra parenthesis and commas.
         cols_l.append(col[0])
     return cols_l
-#todo fix sql injection vulnerability
-def get_rows(db_name: str, field_name: str, field_value: str) -> list:
+#return the rows that match a specified value (usually 0-1 rows)
+def get_rows(db_name: str, field_name: str, field_value: str) -> list[tuple]:
     validate_db_field_name(db_name, field_name)
-    cursor.execute("SELECT * FROM " + db_name + " WHERE " + field_name + "=" + field_value)
+    return cursor.execute(f"SELECT * FROM {db_name} WHERE {field_name}=?", [field_value]).fetchall()
+#return the number of rows that match a specified value (usually 0-1 rows)
+def get_num_rows(db_name: str, field_name: str, field_value: str) -> int:
+    validate_db_field_name(db_name, field_name)
+    return cursor.execute(f"SELECT COUNT(*) FROM {db_name} WHERE {field_name}=?", [field_value]).fetchone()[0]
 
-
-#print(get_database("Stops"))
+#sample queries. Note: if you run these from this file, they will execute twice.
+#===========================
+# print(get_database("Stops"))
 # print_list_of_tuples_on_separate_lines(get_database("Stops"))
 # print(type(get_database("Stops")))
 # print(get_max_col_length("Stops"))
-print(get_columns("stOps"))
+# print(get_columns("stOps"))
+# r1 =get_rows("stops", "Name", "*")
+# print(r1)
+# r2 = get_rows("stops", "Name", "Mohawk")
+# print(r2)
 # print(type(get_columns("Stops")))
+#get_rows("stops", "Name", "Mohawk")
