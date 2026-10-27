@@ -3,7 +3,7 @@
 from SQL_injection_guard import *
 from database_funcs import *
 
-connection = open_connection()
+connection = open_connection()#see database_funcs
 cursor = connection.cursor()
 
 #acceptable values for db_name: "Stops", "Routes", "Trips"

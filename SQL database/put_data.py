@@ -8,7 +8,7 @@ from get_data import get_num_rows
 from database_funcs import *
 
 
-connection = open_connection()
+connection = open_connection()#see database_funcs
 cursor = connection.cursor()
 
 #import ONLY the bus stops. Assumes the stops are all in a list in the key "Schedule"
@@ -17,12 +17,15 @@ def import_stops(path_to_json: str, verbose=False) -> None:
     stops = dic["Schedule"]
     for stop in stops:
         stop_l = [stop]
+        msg = ""
         if (get_num_rows("Stops", "Name", stop)):
-            cursor.execute("INSERT INTO stops (Name) VALUES (?)", stop_l)
-            print("Added " + stop)
+            msg = stop + " already exists"
         else:
-            print(stop + " already exists")
+            cursor.execute("INSERT INTO stops (Name) VALUES (?)", stop_l)
+            msg = "Added " + stop
+        if verbose:
+            print(msg)
     connection.commit()
 
 
-import_stops("../Routes/Friday/Campus Shuttle.json")
+import_stops("../Routes/Friday/Campus Shuttle.json", True)
