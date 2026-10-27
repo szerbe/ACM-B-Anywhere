@@ -1,11 +1,19 @@
+<script>
+    let buffer = $state('');
+    let destination = $state('');
+    function submitSearch(){
+        destination = buffer;
+    }
+</script>
 <main>
     <h1>BU Bus System</h1>
-
     <p>Find the best way to get around Binghamton University!</p>
+    <input type="text" bind:value={buffer} placeholder="Where do you want to go?" />
 
-    <input type="text" placeholder="Where do you want to go?" />
-
-    <button>Find Route</button>
+    <button onclick={submitSearch}>Find Route</button>
+    
+    <p>Destination: {destination}</p>
+    
 </main>
 
 <style>
