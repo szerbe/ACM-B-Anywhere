@@ -1,9 +1,12 @@
 #put data into the databse
 import sqlite3
 import json
+from pathlib import Path
 from utils import *
-from database_funcs import *
+from SQL_injection_guard import *
 
+if not (Path("main.db").exists()):
+    raise FileNotFoundError#prevent the program from creating a new empty main.db file if it doesn't exist
 connection = sqlite3.connect("main.db")
 cursor = connection.cursor()
 
@@ -20,4 +23,8 @@ def import_stops(path_to_json: str):
     connection.commit()
 
 
-import_stops("../Routes/Friday/Campus Shuttle.json")
+#import_stops("../Routes/Friday/Campus Shuttle.json")
+d = list(cursor.execute("SELECT * FROM stops WHERE Name='Mohawk';"))
+e = list(cursor.execute("SELECT * FROM stops WHERE Name='Mohwk';"))
+print(d)
+print(e)

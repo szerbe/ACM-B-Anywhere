@@ -1,9 +1,12 @@
 #query data from the database
 import sqlite3
 import json
+from pathlib import Path
 from utils import *
-from database_funcs import *
+from SQL_injection_guard import *
 
+if not (Path("main.db").exists()):
+    raise FileNotFoundError#prevent the program from creating a new empty main.db file if it doesn't exist
 connection = sqlite3.connect("main.db")
 cursor = connection.cursor()
 
