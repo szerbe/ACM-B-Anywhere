@@ -5,7 +5,7 @@
   --text-hx: #488131;
   --bg: #fff;
   --inbg: #dedede;
-  --border: #e5e4e7;
+  --border: #005A43;
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
@@ -36,7 +36,7 @@
     --text-hx: #6CC24A;
     --bg: #2d2e2d;
     --inbg: #5a5c5b;
-    --border: #2e303a;
+    --border: #005A43;
     --shadow:
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   }

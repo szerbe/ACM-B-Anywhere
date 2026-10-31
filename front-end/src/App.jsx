@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 
+
 function App() {
   const [start, setStart] = useState("")
   const [dest, setDest] = useState("")
@@ -19,11 +20,9 @@ function App() {
 
       <section id="dataIn">
         <div id="routeSelection">
-          <input type="text" id="startIn" name="startIn" placeholder = "Where are you starting?">
-          </input>
+          <input type="text" id="startIn" name="startIn" placeholder = "Where are you starting?"></input>
           <p> to </p>
-          <input type="text" id="destIn" name="destIn" placeholder = "Where do you want to go?">
-          </input>
+          <input type="text" id="destIn" name="destIn" placeholder = "Where do you want to go?"></input>
         </div>
         <div id="submitButton">
           <button
@@ -36,9 +35,11 @@ function App() {
         </div>
       </section>
 
+      <div className="ticks"></div>
+
       <section id="maps">
-          <div id="startMap"></div>
-          <div id="destMap"></div>
+        <p>One Map goes here</p>
+        <p>Another Map goes here</p>
       </section>
 
       <div className="ticks"></div>

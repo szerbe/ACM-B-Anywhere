@@ -148,15 +148,11 @@
 }
 
 #maps{
-  
-}
-
-#startMap{
-  border-right: 1px solid var(--border);
-}
-
-#destMap{
-
+  display:flex;
+  flex: 1 1 0;
+  border-top: 1px solid var(--border);
+  justify-content:space-evenly;
+  align-items: center;
 }
 
 #bottomSpacer {
