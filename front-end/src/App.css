@@ -147,12 +147,12 @@
   }*/
 }
 
-#maps{
+#map{
   display:flex;
   flex: 1 1 0;
   border-top: 1px solid var(--border);
-  justify-content:space-evenly;
-  align-items: center;
+  justify-content:center;
+  align-items: center;  
 }
 
 #bottomSpacer {

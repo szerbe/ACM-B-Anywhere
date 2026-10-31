@@ -37,9 +37,8 @@ function App() {
 
       <div className="ticks"></div>
 
-      <section id="maps">
-        <p>One Map goes here</p>
-        <p>Another Map goes here</p>
+      <section id="map">
+        <p>Map goes here</p>
       </section>
 
       <div className="ticks"></div>
