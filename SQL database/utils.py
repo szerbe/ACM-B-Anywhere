@@ -3,7 +3,7 @@ def json_to_dict(file_name: str, path_is_relative_to_script=False) -> dict:
     if path_is_relative_to_script:
         #This attribution is for the parsing the file path, NOT for the whole function
         # Source - https://stackoverflow.com/a/918178
-        # Posted by Jason Baker, modified by community. See post 'Timeline' for change history
+        # Posted by Jason Baker, modified by community.
         # Retrieved 2026-10-27, License - CC BY-SA 4.0
         import os
         dirname = os.path.dirname(__file__)
