@@ -1,4 +1,4 @@
-import json
+
 def json_to_dict(file_name: str, path_is_relative_to_script=False) -> dict: 
     if path_is_relative_to_script:
         #This attribution is for the parsing the file path, NOT for the whole function
@@ -15,3 +15,28 @@ def json_to_dict(file_name: str, path_is_relative_to_script=False) -> dict:
 def print_list_of_tuples_on_separate_lines(l: list[tuple]) -> None:
     for tup in l:
         print(tup)
+def print_if_true(s: str, c: bool) -> None:
+    if c:
+        print(s)
+def assertions_enabled() -> bool:
+    try:
+        assert(0)
+    except AssertionError:
+        return True
+    return False
+#given an int representation of the day (0-6), return the corresponding day string (eg. get_day_str(5) returns "Fri")
+#these strings correspond to the column headers in the Trips SQL database
+def get_day_str(day_i: int) -> str:
+    days = ["Sun", "Mon", "Tues", "Wed", "Thurs", "Fri", "Sat"]
+    if assertions_enabled():
+        cols = get_columns("Trips")
+        offset = 3#the number of columns before Sun
+        for i in range(7):
+            assert(days[i] == cols[i + 3])
+    return days[day_i]
+#convert a list of tuples to a list, taking only the first element of each tuple and throwing out the rest
+def filter_list_of_tuples(input: list[tuple]) -> list:
+    return [t[0] for t in input]
+
+import json
+from get_data import get_columns

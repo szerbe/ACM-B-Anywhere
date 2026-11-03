@@ -1,8 +1,7 @@
 #query data from the database
 #import sqlite3
-from SQL_injection_guard import *
-from database_funcs import *
 
+from database_funcs import *
 connection = open_connection()#see database_funcs
 cursor = connection.cursor()
 
@@ -25,8 +24,8 @@ def get_max_col_length(db_name: str) -> list[int]:
         if not m_list[-1]:
             m_list[-1] = 0#replace None with 0
     return m_list
-# get a list of columns from the "Stops" table
 
+# get a list of columns from the specified table
 def get_columns(db_name: str) -> list[str]:
     validate_db_name(db_name)
     cols = cursor.execute(f"SELECT name FROM pragma_table_info('{db_name}')")
@@ -44,23 +43,36 @@ def get_num_rows(db_name: str, field_name: str, field_value: str) -> int:
     validate_db_field_name(db_name, field_name)
     return cursor.execute(f"SELECT COUNT(*) FROM {db_name} WHERE {field_name}=?", [field_value]).fetchone()[0]
 
-#get times for a stop in the specified route
-def get_times(stop_id: int, route_id: int) -> list[int]:
-    unfiltered = cursor.execute("SELECT Time FROM Trips WHERE Stop_ID=? AND Route_ID=?", [stop_id, route_id]).fetchall()#list of tuples
-    return [t[0] for t in unfiltered]#convert from list[tuple] to list[int], since each tuple only has one element and an annoying comma
-#get times for a stop across all routes
-def get_times_all(stop_id: int) -> list[int]:
-    unfiltered = cursor.execute("SELECT Time FROM Trips WHERE Stop_ID=?", [stop_id]).fetchall() #see prev function
-    return [t[0] for t in unfiltered]#convert from list[tuple] to list[int], since each tuple only has one element and an annoying comma
-
 #given a route name, get the route ID. Returns None if the route doesn't exist.
 def get_route_id(name: str) -> int:
     return cursor.execute("SELECT id FROM Routes WHERE Name=?", [name]).fetchone()[0]
 #given a stop name, get the stop ID. Returns None if the stop doesn't exist.
 def get_stop_id(name: str) -> int:
     return cursor.execute("SELECT id FROM Stops WHERE Name=?", [name]).fetchone()[0]
+#get all trip IDs that match the given route and stop ID
+def get_trip_ids(stop_id: int, route_id: int) -> list[int]:
+    return filter_list_of_tuples(cursor.execute("SELECT id FROM Trips WHERE route_id=? AND stop_id=?", [route_id, stop_id]).fetchall())
 
 
+#=====trips=====
+#get times for a stop in the specified route
+#returns an empty list if no entry exists for the specified stop and route IDs
+#returns a list of length 1 with value None if an entry for the specified stop and route IDs exist, but doesn't have a time
+def get_times(stop_id: int, route_id: int) -> list[int]:
+    # unfiltered = cursor.execute("SELECT Time FROM Trips WHERE Stop_ID=? AND Route_ID=?", [stop_id, route_id]).fetchall()#list of tuples
+    # return [t[0] for t in unfiltered]#convert from list[tuple] to list[int], since each tuple only has one element and an annoying comma
+    return filter_list_of_tuples(cursor.execute("SELECT Time FROM Trips WHERE Stop_ID=? AND Route_ID=?", [stop_id, route_id]).fetchall())
+#get times for a stop across all routes
+def get_times_all(stop_id: int) -> list[int]:
+    return filter_list_of_tuples(cursor.execute("SELECT Time FROM Trips WHERE Stop_ID=?", [stop_id]).fetchall())
+
+#find the trip ID that has no time
+#if multiple trips exist that fit the given parameters, it might return one at random
+def find_null_trip(stop_id: int, route_id: int) -> int:
+    return cursor.execute("SELECT id FROM Trips WHERE Stop_ID=?, Route_ID=?", [stop_id, route_id]).fetchall()[0][0]
+#return a list of the days (0/1)
+def get_days(trip_id: int):
+    return cursor.execute("SELECT Sun, Mon, Tues, Wed, Thurs, Fri, Sat FROM Trips WHERE ID=?", [trip_id])
 #sample queries. Note: if you run these from this file, they will execute twice.
 #===========================
 # print(get_database("Stops"))
@@ -75,3 +87,7 @@ def get_stop_id(name: str) -> int:
 # print(type(get_columns("Stops")))
 #get_rows("stops", "Name", "Mohawk")
 #get_route_id("Vestal Shopping Shuttle")
+
+#raises an error if import statements are at the top
+from SQL_injection_guard import *
+from utils import filter_list_of_tuples
