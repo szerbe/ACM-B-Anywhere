@@ -15,7 +15,7 @@ def get_all_stops_from_db():
     cursor = connection.cursor()
 
     #Query all stop names and coordinates
-    cursor.execute("SELECT stop_name, latitude, longitude FROM stops")
+    cursor.execute("SELECT stop_name, lat, long FROM stops")
         #can change based off of names in table
     rows = cursor.fetchall()
 
@@ -25,11 +25,65 @@ def get_all_stops_from_db():
     for row in rows:
         stops_list.append({
             "stop_name": row[0],
-            "latitude": row[1],
-            "longitude": row[2]
+            "lat": row[1],
+            "long": row[2]
         })
     return stops_list
 
+
+def get_next_buses_for_trip_pair(pickup_stop_name: str, dropoff_stop_name: str, trip_date: str = None):
+    """
+    Queries upcoming bus trips that service BOTH the pickup stop and the drop-off stop 
+    in the correct chronological order using a self-join.
+    """
+    now = datetime.now()
+    today_date_str = now.strftime("%Y-%m-%d")
+    current_time_str = now.strftime("%H:%M:%S")
+
+    if not trip_date:
+        trip_date = today_date_str
+        query_time = current_time_str
+    else:
+        query_time = "00:00:00"
+
+    connection = sqlite3.connect(DB_PATH)
+    cursor = connection.cursor()
+
+    query = """
+        SELECT t.trip_id, r.route_name, st1.arrival_time
+        FROM stop_times st1
+        JOIN trips t ON st1.trip_id = t.trip_id
+        JOIN routes r ON t.route_id = r.route_id
+        JOIN stops s1 ON st1.stop_id = s1.stop_id
+        JOIN calendar c ON t.service_id = c.service_id
+        JOIN stop_times st2 ON st1.trip_id = st2.trip_id
+        JOIN stops s2 ON st2.stop_id = s2.stop_id
+        WHERE s1.stop_name = ? 
+          AND s2.stop_name = ? 
+          AND st1.stop_sequence < st2.stop_sequence
+          AND c.start_date <= ? AND c.end_date >= ?
+          AND st1.arrival_time >= ?
+        ORDER BY st1.arrival_time ASC
+    """
+
+    cursor.execute(query, (pickup_stop_name, dropoff_stop_name, trip_date, trip_date, query_time))
+    results = cursor.fetchall()
+    connection.close()
+
+    schedule_list = []
+    for row in results:
+        schedule_list.append({
+            "trip_id": row[0],
+            "route_name": row[1],
+            "arrival_time": row[2]
+        })
+
+    return schedule_list
+
+
+
+# Old Code
+# Gets the time for just one stop, not a trip pair. This is useful for showing the user all upcoming buses for a specific stop, but not for noth pick up stop and drop off stop.
 def get_next_bus_times_for_stop(stop_name: str, trip_date: str = None):
     """
     Queries upcoming bus arrivals for a specific stop using a multi-table JOIN.
@@ -80,3 +134,4 @@ def get_next_bus_times_for_stop(stop_name: str, trip_date: str = None):
         })
 
     return schedule_list
+# End of Old Code
