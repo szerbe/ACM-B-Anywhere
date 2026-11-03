@@ -45,11 +45,13 @@ def get_num_rows(db_name: str, field_name: str, field_value: str) -> int:
     return cursor.execute(f"SELECT COUNT(*) FROM {db_name} WHERE {field_name}=?", [field_value]).fetchone()[0]
 
 #get times for a stop in the specified route
-def get_times(stop_id: int, route_id: str):
-    return cursor.execute("SELECT Time FROM Trips WHERE Stop_ID=? AND Route_ID=?", [stop_id, route_id]).fetchall()
+def get_times(stop_id: int, route_id: int) -> list[int]:
+    unfiltered = cursor.execute("SELECT Time FROM Trips WHERE Stop_ID=? AND Route_ID=?", [stop_id, route_id]).fetchall()#list of tuples
+    return [t[0] for t in unfiltered]#convert from list[tuple] to list[int], since each tuple only has one element and an annoying comma
 #get times for a stop across all routes
-def get_times_all(stop_id: int):
-    return cursor.execute("SELECT Time FROM Trips WHERE Stop_ID=?", [stop_id]).fetchall()
+def get_times_all(stop_id: int) -> list[int]:
+    unfiltered = cursor.execute("SELECT Time FROM Trips WHERE Stop_ID=?", [stop_id]).fetchall() #see prev function
+    return [t[0] for t in unfiltered]#convert from list[tuple] to list[int], since each tuple only has one element and an annoying comma
 
 #given a route name, get the route ID. Returns None if the route doesn't exist.
 def get_route_id(name: str) -> int:

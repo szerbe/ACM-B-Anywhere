@@ -56,11 +56,11 @@ def import_stops_trips(path_to_json: str, day: int, route_id: int, verbose=False
                 #include this day in the no-time entry
             #else (∃ a timed entry)
                 #do nothing
-
+'''
         #If there are times for the new trip, iterate:
         if times:
-
-            #if there are no times for the existing route for any day:
+            times_old = get_times(stop_id, route_id)
+            #if there are no times for the existing trip for any day:
             if 
                 #add the trip for this day
             #elif ∃ a no-time entry
@@ -79,6 +79,6 @@ def import_stops_trips(path_to_json: str, day: int, route_id: int, verbose=False
                 #include this day in the no-time entry
             #else (∃ a timed entry)
                 #do nothing
-
+'''
 
 import_stops("../Routes/Friday/Campus Shuttle.json", True)
