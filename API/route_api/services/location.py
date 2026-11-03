@@ -2,7 +2,8 @@
 #What it does: Handles the GPS math. It uses the Haversine formula to compute physical distances between coordinates, allowing you to match a user's phone location to the closest physical bus stop in your data.
 #
 import math
-
+#look into A*
+#google api can give walking routes.
 def calculate_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     """Calculates the distance in kilometers between two GPS coordinates on Earth."""
     R = 6371.0  # Radius of Earth in km
