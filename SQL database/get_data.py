@@ -58,21 +58,21 @@ def get_trip_ids(stop_id: int, route_id: int) -> list[int]:
 #get times for a stop in the specified route
 #returns an empty list if no entry exists for the specified stop and route IDs
 #returns a list of length 1 with value None if an entry for the specified stop and route IDs exist, but doesn't have a time
-def get_times(stop_id: int, route_id: int) -> list[int]:
+def get_times(stop_id: int, route_id: int) -> list[str]:
     # unfiltered = cursor.execute("SELECT Time FROM Trips WHERE Stop_ID=? AND Route_ID=?", [stop_id, route_id]).fetchall()#list of tuples
     # return [t[0] for t in unfiltered]#convert from list[tuple] to list[int], since each tuple only has one element and an annoying comma
     return filter_list_of_tuples(cursor.execute("SELECT Time FROM Trips WHERE Stop_ID=? AND Route_ID=?", [stop_id, route_id]).fetchall())
 #get times for a stop across all routes
-def get_times_all(stop_id: int) -> list[int]:
+def get_times_all(stop_id: int) -> list[str]:
     return filter_list_of_tuples(cursor.execute("SELECT Time FROM Trips WHERE Stop_ID=?", [stop_id]).fetchall())
 
 #find the trip ID that has no time
 #if multiple trips exist that fit the given parameters, it might return one at random
 def find_null_trip(stop_id: int, route_id: int) -> int:
-    return cursor.execute("SELECT id FROM Trips WHERE Stop_ID=?, Route_ID=?", [stop_id, route_id]).fetchall()[0][0]
+    return cursor.execute("SELECT id FROM Trips WHERE Stop_ID=? AND Route_ID=?", [stop_id, route_id]).fetchone()[0]
 #return a list of the days (0/1)
-def get_days(trip_id: int):
-    return cursor.execute("SELECT Sun, Mon, Tues, Wed, Thurs, Fri, Sat FROM Trips WHERE ID=?", [trip_id])
+def get_days(trip_id: int) -> tuple[int, int, int, int, int, int, int]:
+    return cursor.execute("SELECT Sun, Mon, Tues, Wed, Thurs, Fri, Sat FROM Trips WHERE ID=?", [trip_id]).fetchone()
 #sample queries. Note: if you run these from this file, they will execute twice.
 #===========================
 # print(get_database("Stops"))
