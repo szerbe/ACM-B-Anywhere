@@ -30,13 +30,8 @@ def plan_trip(pickup_stop: dict, dropoff_stop: dict, trip_date: str = None) -> d
     
     # Step C: Evaluate upcoming buses to find the soonest matching direct route
     if upcoming_buses:
-        for bus in upcoming_buses:
-            # Check if this bus route services your target drop-off stop 
-            # (using .get() safely with a fallback to the drop-off stop name)
-            if bus.get("destination_stop", dropoff_stop['name']) == dropoff_stop['name']:
-                best_route_name = bus["route_name"]
-                next_pickup_time = bus["arrival_time"]
-                break  # Found the soonest valid bus, exit the loop immediately!
+        best_route_name = upcoming_buses[0]["route_name"]
+        next_pickup_time = upcoming_buses[0]["arrival_time"]
 
     # Step D: Calculate estimated travel time (assuming ~30 km/h average bus speed)
     average_speed_kmh = 30.0
