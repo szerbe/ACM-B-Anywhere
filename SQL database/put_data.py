@@ -151,5 +151,20 @@ def import_stops_trips(path_to_json: str, day: int, route_id: int, verbose=False
         print("Done")
     connection.commit()
 
+#remove all duplicate entries (i.e., entries that share a time, stop id, and route id)
+def remove_duplicate_trips():
+    assert False
+    #cursor.execute("SELECT ID, Sun, Mon, Tues, Wes, Thurs, Fri, Sat FROM Trips WHERE ")
+    data = cursor.execute("SELECT * FROM Trips ORDER BY Stop_ID, Route_ID, Time").fetchall()
+    i = 0
+    while i < (len(data) - 1):
+        if data[i][0] == data[i + 1][0] and data[i][1] == data[i + 1][1] and data[i][2] == data[i + 1][2]:
+            #merge the entries
+            merged_days = [data[i][c] | data[i + 1][c + 1] for c in range(sun_offset, sun_offset + 7)]
+            cursor.execute("UPDATE ")
+        else:
+            i += 1
+
+
 
 # import_stops("../Routes/Friday/Campus Shuttle.json", True)
