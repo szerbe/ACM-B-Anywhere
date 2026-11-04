@@ -1,0 +1,66 @@
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: white;
+}
+
+main {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+header {
+  background-color: #d1e3f2;
+  text-align: center;
+  padding: 15px;
+  border-bottom: 1px solid #555;
+}
+
+h1 {
+  color: #006b54;
+  margin: 0 0 15px;
+}
+
+header p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.route-search {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  padding: 15px;
+}
+
+.location-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+select,
+button {
+  background-color: #d1e3f2;
+  border: 1px solid #555;
+  padding: 15px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.map-container {
+  background-color: #d1e3f2;
+  border: 1px solid #555;
+  height: 300px;
+  margin: 5px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

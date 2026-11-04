@@ -1,0 +1,430 @@
+{
+    "Engineering Building": [
+        42.0873059,
+        -75.9679484
+    ],
+    "Mohawk": [
+        42.8012824,
+        -73.8499098
+    ],
+    "Decker Health Services": [
+        40.7326744,
+        -73.9825789
+    ],
+    "Dickinson": [
+        42.1266752,
+        -75.9022672
+    ],
+    "Newing": [
+        42.0885026,
+        -75.9624035
+    ],
+    "Couper Administration": [
+        42.0895837,
+        -75.9667213
+    ],
+    "Parking Garage / Lot D": [
+        42.901137,
+        -73.7009345
+    ],
+    "East Gym": [
+        40.7170894,
+        -73.9863378
+    ],
+    "Welcome Center": [
+        42.0202324,
+        -75.7799869
+    ],
+    "West Gym": [
+        42.0917267,
+        -75.9709546
+    ],
+    "McGuire / Physical Facilities": [
+        42.0901728,
+        -75.973354
+    ],
+    "Clearview": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Susquehanna": [
+        42.0767433,
+        -75.823247
+    ],
+    "Hillside": [
+        40.7078807,
+        -73.7868
+    ],
+    "Mountainview": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Hinman / Academic A": [
+        40.6954245,
+        -73.9276458
+    ],
+    "University Downtown Center": [
+        42.0957926,
+        -75.9149564
+    ],
+    "Leroy & Front Streets": [
+        42.1290347,
+        -75.9049979
+    ],
+    "Murray Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Chestnut Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Laurel Avenue": [
+        42.0955758,
+        -75.93082
+    ],
+    "Leroy & Beethoven Streets": [
+        42.095405, 
+        -75.934393
+    ],
+    "Riverside Dr & Beethoven St": [
+        42.0925831,
+        -75.9348362
+    ],
+    "Margaret Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Columbus Place": [
+        42.1001055,
+        -75.9550694
+    ],
+    "Elfred Street": [
+        42.100835,
+        -75.9582355
+    ],
+    "Ethel Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "University Union": [
+        42.0878148,
+        -75.9669597
+    ],
+    "State & Hawley Streets": [
+        40.688484,
+        -73.985001
+    ],
+    "State & Hawley Sts": [
+        42.0877998,
+        -75.9706607
+    ],
+    "Physical Facilities": [
+        42.0901728,
+        -75.973354
+    ],
+    "Bunn Hill / Bunn Hill Access Rd": [
+        42.0906659,
+        -75.9730082
+    ],
+    "Beethoven & Leroy Streets": [
+        42.095405, 
+        -75.934393
+    ],
+    "Riverside Dr & Front St": [
+        40.8231887,
+        -73.9558243
+    ],
+    "Visions Memorial Arena": [
+        42.0957335,
+        -75.9131945
+    ],
+    "Court & Hawley Streets": [
+        40.688484,
+        -73.985001
+    ],
+    "Henry & Water Streets": [
+        43.1423143,
+        -77.5677119
+    ],
+    "Henry & Chenango Streets - BC Junction Bus Terminal": [
+        42.1008503, 
+        -75.910081
+    ],
+    "Fayette & Henry Streets - Mirabito Stadium": [
+        null,
+        null
+    ],
+    "Henry & Liberty Streets": [
+        40.6873143,
+        -73.9980445
+    ],
+    "Webster Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Jackson Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Tompkins St & Conklin Av": [
+        42.0951758,
+        -75.8933724
+    ],
+    "Alfred Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Telegraph Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Park Diner - High Street": [
+        40.7246274,
+        -74.004992
+    ],
+    "Livingston Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Tremont Avenue": [
+        40.8504099,
+        -73.905227
+    ],
+    "South Washington Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "BC Junction / Henry & Chenango Streets": [
+        null,
+        null
+    ],
+    "Mirabito Stadium / Henry & Fayette Streets": [
+        null,
+        null
+    ],
+    "Hawley & Court Streets": [
+        40.688484,
+        -73.985001
+    ],
+    "Innovative Technologies Complex (ITC)": [
+        42.093515,
+        -75.9596282
+    ],
+    "UClub / University Plaza (Bus Shelter)": [
+        null,
+        null
+    ],
+    "Meadows": [
+        40.7405689,
+        -73.8428304
+    ],
+    "Hayes": [
+        40.7578513,
+        -73.9878417
+    ],
+    "Oxford Pl & Murray Hill Rd": [
+        null,
+        null
+    ],
+    "Washington Dr & Lehigh Av": [
+        42.1011575,
+        -76.0477453
+    ],
+    "Front & Leroy Streets": [
+        42.1290347,
+        -75.9049979
+    ],
+    "Mather Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Cedar Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Clarke Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Schiller Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Helen Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Gannett Building": [
+        43.154078,
+        -77.612706
+    ],
+    "Lester Avenue": [
+        42.1171884,
+        -75.9504704
+    ],
+    "Nursing School: Jenison & Corliss Avenues": [
+        null,
+        null
+    ],
+    "Pharmacy School": [
+        40.7246274,
+        -74.004992
+    ],
+    "Baldwin Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "St Charles Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "First Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Baker Street": [
+        40.7236473,
+        -74.0032429
+    ],
+    "Albert Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Nursing School": [
+        40.8404091,
+        -73.9388385
+    ],
+    "Arthur Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Oak Street & Seminary Ave": [
+        40.7244711,
+        -74.0042985
+    ],
+    "Oak & Leroy Streets": [
+        null,
+        null
+    ],
+    "Aldi": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Oakdale Commons": [
+        42.1289232,
+        -75.9742083
+    ],
+    "Wegmans": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Academic A / Hinman": [
+        40.6954245,
+        -73.9276458
+    ],
+    "Chuck E Cheese / Vestal Parkway": [
+        42.096509,
+        -75.9789815
+    ],
+    "Riviera Ridge Stop #1": [
+        null,
+        null
+    ],
+    "Riviera Ridge Stop #2": [
+        null,
+        null
+    ],
+    "Hollybrook": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Burris Rd & Rano Blvd": [
+        null,
+        null
+    ],
+    "Target / Parkway Plaza": [
+        42.0938074,
+        -76.0016046
+    ],
+    "Barnes & Noble / Town Square Mall Stop #1": [
+        null,
+        null
+    ],
+    "Walmart / Town Square Mall Stop #2": [
+        null,
+        null
+    ],
+    "The Shoppes at Vestal": [
+        42.0956012,
+        -76.015431
+    ],
+    "Rail Trail": [
+        39.7221582,
+        -76.6981504
+    ],
+    "Willow Point": [
+        42.1022971,
+        -75.9904771
+    ],
+    "Westminster Gardens": [
+        42.098917,
+        -75.9857429
+    ],
+    "Campus Plaza": [
+        42.0973398,
+        -75.983139
+    ],
+    "Front Street": [
+        42.1290347,
+        -75.9049979
+    ],
+    "Crestmont Road": [
+        42.1056131,
+        -75.9418972
+    ],
+    "Crary Avenue": [
+        42.1083865,
+        -75.9440186
+    ],
+    "Floral Ave & Main St": [
+        40.7244677,
+        -74.0046873
+    ],
+    "Cleveland Avenue": [
+        42.1001976,
+        -76.0527423
+    ],
+    "Burbank Avenue": [
+        42.1022672,
+        -75.9519296
+    ],
+    "Willow Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Roberts Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Harrison Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "Cook Street": [
+        40.7243403,
+        -74.0052472
+    ],
+    "New York Avenue": [
+        40.7244711,
+        -74.0042985
+    ],
+    "Ackley Avenue": [
+        42.1035335,
+        -75.958513
+    ],
+    "Matthews Street": [
+        40.7243403,
+        -74.0052472
+    ]
+}
