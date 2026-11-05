@@ -1,10 +1,21 @@
 import { useState } from 'react'
 import './App.css'
 
+import { Map, setWorkerUrl } from 'maplibre-gl'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+import 'maplibre-gl/dist/maplibre-gl.css'
+
+setWorkerUrl(workerUrl)
+
+
+
+
 function App() {
   const [start, setStart] = useState('')
   const [end, setEnd] = useState('')
+  const map = {}
 
+  //initializeMap()
   function findRoute() {
     if (start && end) {
       alert(`Finding route from ${start} to ${end}`)
@@ -12,6 +23,20 @@ function App() {
       alert('Please select a start and end location.')
     }
   }
+
+  function initializeMap(){
+    map = new Map({
+      container: 'map',
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      center: [13.388, 52.517],
+      zoom: 9.5,
+    })
+  }
+  
+  function updateMap(){
+
+  }
+
 
   return (
     <main>
@@ -23,31 +48,20 @@ function App() {
 
       <section className="route-search">
         <div className="location-inputs">
-          {/*
-          <select value={start} onChange={(e) => setStart(e.target.value)}>
-            <option value="">Start</option>
-            <option value="University Union">University Union</option>
-            <option value="Science Library">Science Library</option>
-            <option value="Hinman">Hinman</option>
-          </select>
-
-          <select value={end} onChange={(e) => setEnd(e.target.value)}>
-            <option value="">End</option>
-            <option value="University Union">University Union</option>
-            <option value="Science Library">Science Library</option>
-            <option value="Hinman">Hinman</option>
-          </select>
-          */}
-          <input value={start} onChange={(e) => setStart(e.target.value)} type='text' placeholder="Where are you starting?"></input>
-          <p>to</p>
-          <input value={end} onChange={(e) => setEnd(e.target.value)} type='text' placeholder="Where do you want to go?"></input>
+          <form>
+            <label for="start">Start:</label><br></br>
+            <input id='start' value={start} onChange={(e) => setStart(e.target.value)} type='text' placeholder="Where are you starting?"></input>
+            <p>to</p>
+            <label for="dest">Destination:</label><br></br>
+            <input id='dest' value={end} onChange={(e) => setEnd(e.target.value)} type='text' placeholder="Where do you want to go?"></input>
+          </form>
         </div>
 
         <button onClick={findRoute}>Find Route</button>
       </section>
 
       <section className="map-container">
-        <p>Map</p>
+        {/*<div id="map" style="height: 500px"></div>*/}
       </section>
     </main>
   )
