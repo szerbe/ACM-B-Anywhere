@@ -17,13 +17,15 @@ function BeginMap(){        /*Lesson: When using any external APIs/widgets, use 
           zoom: 14,
       });
   },[]);
-  return <div ref={ref} id ="map-map"/>;    /*ref and map-map terms can be renamed, but must stay consistent
+  return <div ref={ref} id ="map-map"/>;    /*ref and map-map terms can be renamed, but must stay consistent*/
 }
 
 function App() {
   const [start, setStart] = useState('')
   const [end, setEnd] = useState('')
+  const map = {}
 
+  //initializeMap()
   function findRoute() {
     if (start && end) {
       alert(`Finding route from ${start} to ${end}`)
@@ -31,6 +33,20 @@ function App() {
       alert('Please select a start and end location.')
     }
   }
+
+  function initializeMap(){
+    map = new Map({
+      container: 'map',
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      center: [13.388, 52.517],
+      zoom: 9.5,
+    })
+  }
+  
+  function updateMap(){
+
+  }
+
 
   return (
     <main>
