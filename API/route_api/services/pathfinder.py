@@ -68,6 +68,6 @@ def plan_trip(user_lat: float, user_long: float, dest_lat: float, dest_long: flo
         "route_name": best_route_name,
         "pickup_time": next_pickup_time,
         "bus_eta": f"Approx. {bus_travel_time_minutes} minutes",
-        "available_buses_count": len(valid_buses) if valid_buses else 0
+        "available_buses_count": len(valid_buses) if valid_buses else 0,
+        "available_buses": valid_buses  # <-- Passes the full sorted list of dicts right to the API response!
     }
-    # Might want it to return all buses that are available for the trip pair, so the user can decide which one works best for them.

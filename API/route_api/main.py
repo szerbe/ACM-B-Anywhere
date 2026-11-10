@@ -1,10 +1,21 @@
 from fastapi import FastAPI
 from API.route_api.schemas.trip import TripRequest, TripResponse
-from API.route_api.services.location import find_closest_stop
 from API.route_api.services.pathfinder import plan_trip
-from API.route_api.services.database import get_all_stops_from_db, get_next_bus_times_for_stop
+
+from pydantic import BaseModel 
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="OCCT Bus Tracking & Pathfinding API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all frontend origins to connect (good for development)
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all HTTP methods (GET, POST, etc.)
+    allow_headers=["*"],  # Allows all headers
+)
+
+
 
 
 # Preset coordinates for campus buildings if the user types a name instead of sharing live GPS
@@ -18,8 +29,26 @@ CAMPUS_BUILDINGS = {
 def home():
     return {"Message": "Bus API is running successfully!"}
 
+
+class DummyMessage(BaseModel):
+    text: str
+
+@app.post("/api/dummy-test")
+def test_connection(data: DummyMessage):
+    modified_text = data.text.upper()
+    return {
+        "status": "success",
+        "original_input": data.text,
+        "modified_output": modified_text
+    }
+
+
+
+
 @app.post("/plan-trip", response_model=TripResponse)
+
 def plan_trip_endpoint(request: TripRequest, trip_date: str = None):
+
     # 1. Resolve user starting location (Checks if they typed a building name, otherwise uses phone GPS)
     if request.user_location_name and request.user_location_name.lower() in CAMPUS_BUILDINGS:
         bldg = CAMPUS_BUILDINGS[request.user_location_name.lower()]
@@ -30,21 +59,8 @@ def plan_trip_endpoint(request: TripRequest, trip_date: str = None):
     # 2. Assign destination coordinates
     dest_lat, dest_long = request.dest_lat, request.dest_long
 
-    # 3. Fetch live stops from the SQLite database
-    live_stops = get_all_stops_from_db()
-
-    # 4. Find the nearest pickup stop using live database stops
-    pickup_stop = find_closest_stop(user_lat, user_long, live_stops)
+    # 3. Hand everything off to pathfinder.py to compute the full door-to-door trip plan & schedules
+    trip_plan = plan_trip(user_lat, user_long, dest_lat, dest_long, trip_date)
     
-    # 5. Find the nearest drop-off stop using live database stops
-    dropoff_stop = find_closest_stop(dest_lat, dest_long, live_stops)
-    
-    # 6. Query the database for upcoming bus times at the pickup stop using our 2-case date logic
-    upcoming_buses = get_next_bus_times_for_stop(pickup_stop["name"], trip_date)
-
-    # 7. Generate the route plan between those two stops
-    trip_plan = plan_trip(pickup_stop, dropoff_stop)
-    
-    trip_plan["available_buses"] = upcoming_buses
     
     return trip_plan

@@ -5,8 +5,7 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: white;
+  font-family: var(--sans);
 }
 
 main {
@@ -16,14 +15,14 @@ main {
 }
 
 header {
-  background-color: #d1e3f2;
+  background-color: var(--box);
   text-align: center;
   padding: 15px;
-  border-bottom: 1px solid #555;
+  border: 2px solid var(--border);/*solid #555;*/  
 }
 
 h1 {
-  color: #006b54;
+  color: var(--h1);
   margin: 0 0 15px;
 }
 
@@ -42,25 +41,38 @@ header p {
 
 .location-inputs {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 10px;
 }
 
 select,
 button {
-  background-color: #d1e3f2;
-  border: 1px solid #555;
+  background-color: var(--box);
+  border: 2px solid var(--border);
   padding: 15px;
   font-size: 14px;
   cursor: pointer;
 }
 
 .map-container {
-  background-color: #d1e3f2;
-  border: 1px solid #555;
+  background-color: var(--box);
+  border: 2px solid var(--border);
   height: 300px;
   margin: 5px 20px;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+#map-map{
+  height: 100%;
+  width: 100%;
+  object-fit: fill;
+}
+
+#spacer {
+  height: 44px;
+  /*border-bottom: 5px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }*/
 }

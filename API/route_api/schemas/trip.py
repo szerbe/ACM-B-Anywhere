@@ -7,7 +7,6 @@ from typing import Optional
 class TripRequest(BaseModel):
     # Supports either a typed campus building name or live GPS coordinates from the phone
     user_location_name: Optional[str] = None  # e.g., "Mohawk"
-    #should we have preplanned locations from them to select from if they don't want to share location services?
     user_lat: Optional[float] = None
     user_long: Optional[float] = None
     
