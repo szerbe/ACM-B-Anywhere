@@ -32,8 +32,8 @@ def get_day_str(day_i: int) -> str:
     if assertions_enabled():
         cols = get_columns("Trips")
         for i in range(7):
-            print(days[i])
-            print(cols[i + sun_offset])
+            # print(days[i])
+            # print(cols[i + sun_offset])
             assert(days[i] == cols[i + sun_offset])
     return days[day_i]
 #convert a list of tuples to a list, taking only the first element of each tuple and throwing out the rest
