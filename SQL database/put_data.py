@@ -15,6 +15,7 @@ def set_day_to_false(trip_id: int, day: int) -> None:
     cursor.execute("UPDATE Trips SET " + get_day_str(day) + " = 0 WHERE ID = ?", [trip_id])
 
 #import ONLY the bus stops. Assumes the stops are all in a list in the key "Schedule"
+#does not work from Stops.json
 def import_stops(path_to_json: str, verbose=False) -> None:
     dic = json_to_dict(path_to_json)
     stops = dic["Schedule"]
