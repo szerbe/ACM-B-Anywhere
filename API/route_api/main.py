@@ -2,7 +2,20 @@ from fastapi import FastAPI
 from API.route_api.schemas.trip import TripRequest, TripResponse
 from API.route_api.services.pathfinder import plan_trip
 
+from pydantic import BaseModel 
+from fastapi.middleware.cors import CORSMiddleware
+
 app = FastAPI(title="OCCT Bus Tracking & Pathfinding API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all frontend origins to connect (good for development)
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all HTTP methods (GET, POST, etc.)
+    allow_headers=["*"],  # Allows all headers
+)
+
+
 
 
 # Preset coordinates for campus buildings if the user types a name instead of sharing live GPS
@@ -15,6 +28,22 @@ CAMPUS_BUILDINGS = {
 @app.get("/")
 def home():
     return {"Message": "Bus API is running successfully!"}
+
+
+class DummyMessage(BaseModel):
+    text: str
+
+@app.post("/api/dummy-test")
+def test_connection(data: DummyMessage):
+    modified_text = data.text.upper()
+    return {
+        "status": "success",
+        "original_input": data.text,
+        "modified_output": modified_text
+    }
+
+
+
 
 @app.post("/plan-trip", response_model=TripResponse)
 
