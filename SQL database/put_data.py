@@ -86,6 +86,10 @@ def import_stops_trips(path_to_json: str, day: int, route_id: int, verbose=False
                 for time in times:
                     if not cursor.execute("SELECT * FROM Trips WHERE Time=? AND Stop_ID=? AND Route_ID=?", [time, stop_id, route_id]).fetchone():#if an entry doesn't exist
                         ins(time)
+                    else:
+                        #merge it
+                        data = cursor.execute("SELECT * FROM Trips WHERE Time=? AND Stop_ID=? AND Route_ID=? ORDER BY ID", [time, stop_id, route_id]).fetchall()
+                        cursor.execute(f"UPDATE Trips SET {get_day_str(day)} = 1 WHERE Time=? AND Stop_ID=? AND Route_ID=?", [time, stop_id, route_id])
             def insert_skip_check() -> None:
                 for time in times:
                     ins(time)
@@ -152,18 +156,22 @@ def import_stops_trips(path_to_json: str, day: int, route_id: int, verbose=False
     connection.commit()
 
 #remove all duplicate entries (i.e., entries that share a time, stop id, and route id)
-def remove_duplicate_trips():
-    assert False
+def remove_duplicate_trips(verbose=False):
     #cursor.execute("SELECT ID, Sun, Mon, Tues, Wes, Thurs, Fri, Sat FROM Trips WHERE ")
     data = cursor.execute("SELECT * FROM Trips ORDER BY Stop_ID, Route_ID, Time").fetchall()
     i = 0
     while i < (len(data) - 1):
         if data[i][0] == data[i + 1][0] and data[i][1] == data[i + 1][1] and data[i][2] == data[i + 1][2]:
             #merge the entries
-            merged_days = [data[i][c] | data[i + 1][c + 1] for c in range(sun_offset, sun_offset + 7)]
-            cursor.execute("UPDATE ")
-        else:
-            i += 1
+            merged_days = [data[i][c] | data[i + 1][c] for c in range(sun_offset, sun_offset + 7)]
+            merged_days.append(data[i][3])#variable name no longer applies
+            print(merged_days)
+            cursor.execute("UPDATE Trips SET Sun = ?, Mon = ?, Tues = ?, Wed = ?, Thurs = ?, Fri = ?, Sat = ? WHERE ID = ?", merged_days)
+            if verbose:
+                print("Removed duplicate trip with ID " + str(data[i + 1][3]))
+            cursor.execute("DELETE FROM Trips WHERE ID=?", [data[i + 1][3]])
+        i += 1
+    connection.commit()
 
 
 
