@@ -44,6 +44,7 @@ def import_stops_trips(path_to_json: str, day: int, route_id: int, verbose=False
             cursor.execute("INSERT INTO stops (Name) VALUES (?)", [stop_name])#Put the stop into a list (with 1 element) before inserting it
             if verbose:
                 print(f"{stop_name} doesn't exist in the database. Creating it with no times.")
+            connection.commit()
         elif verbose:
             print(f"{stop_name} already exists in the database.")
         stop_id = get_stop_id(stop_name)
@@ -110,7 +111,8 @@ def import_stops_trips(path_to_json: str, day: int, route_id: int, verbose=False
                     if d != 0:
                         other_days_all_0 = True
                         break
-                print(f"other_days_all_0 = {other_days_all_0}")
+                if verbose:
+                    print(f"other_days_all_0 = {other_days_all_0}")
                 
                 #if other days are all 0
                 if other_days_all_0:
@@ -165,7 +167,6 @@ def remove_duplicate_trips(verbose=False):
             #merge the entries
             merged_days = [data[i][c] | data[i + 1][c] for c in range(sun_offset, sun_offset + 7)]
             merged_days.append(data[i][3])#variable name no longer applies
-            print(merged_days)
             cursor.execute("UPDATE Trips SET Sun = ?, Mon = ?, Tues = ?, Wed = ?, Thurs = ?, Fri = ?, Sat = ? WHERE ID = ?", merged_days)
             if verbose:
                 print("Removed duplicate trip with ID " + str(data[i + 1][3]))
