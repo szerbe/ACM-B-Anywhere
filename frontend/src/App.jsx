@@ -5,35 +5,64 @@ import BingMap from './map.jsx'
 function App() {
   const [start, setStart] = useState('')
   const [end, setEnd] = useState('')
-  const [sLng, setSLng] = useState(-75.9677);
-  const [sLat, setSLat] = useState(42.0893);
-  const [eLng, setELng] = useState(-75.9677);
-  const [eLat, setELat] = useState(42.0893);
+  const [sLng, setSLng] = useState(-75.9685735);
+  const [sLat, setSLat] = useState(42.0878788);
+  const [eLng, setELng] = useState(-75.9685735);
+  const [eLat, setELat] = useState(42.0878788);
+  //----------
+  const routeData = async (url = "", data = {}) => {
+      const response= await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+      });
+      return response.json();
+    };
+  //----------
 
   function findRoute() {
     if (start && end) {
       alert(`Finding route from ${start} to ${end}`)
       //alert(`${sLat} and ${sLng} for start lat and lng and ${eLat} and ${eLng} for end lat and lng`) //for debug
+      //----------
+        routeData('http://127.0.0.1/',
+          {
+            start: start,
+            dest: end
+          })
+          .then(data => {
+            console.log(data)
+          })
+          .catch(error => {
+            console.error('Error:', error);
+          });
+      //----------
     } else {
       alert('Please select a start and end location.')
-      //alert(`${sLat} and ${sLng} for start lat and lng and ${eLat} and ${eLng} for end lat and lng`) //for debug
     }
   }
-  function setLocs(e, start){
-    if (start){
+  function setLocs(e, isStart){
+    if (isStart){
       setStart(e.target.value)
       //query db/json/etc... for coords (default of invalid or false) (query e.target.value)
-      // if(/*query output*/){
-        setSLng(-75.9677)
-        setSLat(42.0893)
+      //query output
+      // if(valid){
+        //setSLng(-75.9677)
+        //setSLat(42.0893)
       //}
-      
+      setSLng(-75.9685735)
+      setSLat(42.0878788)
     }else{
       setEnd(e.target.value)
-      // if(/*query output*/){
-        setELng(-75.9677)
-        setELat(42.0893)
+      //query output
+      // if(valid){
+        //setELng(-75.9677)
+        //setELat(42.0893)
       //}
+      setSLng(-76.001838)
+      setSLat(42.093673)
     }
   }
 
@@ -55,7 +84,7 @@ function App() {
       </section>
 
       <section className="map-container">
-          <BingMap sLng={sLng} sLat={sLat} eLng={eLng} eLat={eLat}/>
+          <BingMap sLng={sLng} sLat={sLat} eLng={eLng} eLat={eLat}/> {/*sroute={sRoute} droute={dRoute}*/}
       </section>
     </main>
   )
