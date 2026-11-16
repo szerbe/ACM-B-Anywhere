@@ -2,8 +2,6 @@
 # Description: Houses core routing and pathfinding algorithms for transit.
 # Computes first-mile walk, bus trip, and last-mile walk distances using universal lat/long keys.
 
-from datetime import datetime
-
 # 1. Import distance math and closest-stop finder from location.py
 from API.route_api.services.location import calculate_distance, find_closest_stop
 
@@ -71,3 +69,36 @@ def plan_trip(user_lat: float, user_long: float, dest_lat: float, dest_long: flo
         "available_buses_count": len(valid_buses) if valid_buses else 0,
         "available_buses": valid_buses  # <-- Passes the full sorted list of dicts right to the API response!
     }
+
+
+
+#Adds bus stops between pickup and dropoff points into a grand list of all stops for all vaid buses
+def get_stops_for_valid_buses(valid_buses, pickup_stop_id, dropoff_stop_id) -> list[dict]:
+    all_stops_for_valid_buses = []
+
+    for bus_route in valid_buses:
+        route_name = bus_route["route_name"]
+        stops = bus_route["stops"]
+
+        #Finds the specific indices of the pickup and dropoff stops in the list of stops for this bus route
+        pickup_index = next( (i for i, s in enumerate(stops) if s["stop_id"] == pickup_stop_id), None)
+        dropoff_index = next( (i for i, s in enumerate(stops) if s["stop_id"] == dropoff_stop_id), None)
+
+        #Makes sure that both stops are found and that the pickup stop comes before the dropoff stop in the route sequence
+        if pickup_index is not None and dropoff_index is not None and pickup_index < dropoff_index:
+            stops_for_current_bus = []
+            #Goes through each stop and adds it to a list of stops with its lat and long for this specific bus route
+            for stop in stops[pickup_index : dropoff_index + 1]:
+                stops_for_current_bus.append({
+                    "stop_name": stop["stop_name"],
+                    "lat": stop["lat"],
+                    "long": stop["long"],
+                })
+
+            #Adds the list of stops for this route and current route name to the grand list of all stops for all valid buses 
+            all_stops_for_valid_buses.append({
+                "route_name": route_name,
+                "stops_list": stops_for_current_bus
+            })
+
+    return all_stops_for_valid_buses

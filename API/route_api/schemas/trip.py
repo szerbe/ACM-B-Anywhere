@@ -3,6 +3,7 @@
 
 from pydantic import BaseModel
 from typing import Optional
+from datetime import datetime
 
 class TripRequest(BaseModel):
     # Supports either a typed campus building name or live GPS coordinates from the phone
@@ -13,6 +14,8 @@ class TripRequest(BaseModel):
     destination_name: str  # the address
     dest_lat: Optional[float] = None
     dest_long: Optional[float] = None
+
+    trip_date: Optional[str] = None 
 
 class TripResponse(BaseModel):
     pickup_stop: str

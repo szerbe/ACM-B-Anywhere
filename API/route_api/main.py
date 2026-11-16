@@ -1,6 +1,10 @@
 from fastapi import FastAPI
 from API.route_api.schemas.trip import TripRequest, TripResponse
 from API.route_api.services.pathfinder import plan_trip
+from API.route_api.services.location import find_closest_stop
+from API.route_api.services.database import get_next_buses_for_trip_pair
+from API.route_api.services.pathfinder import get_stops_for_valid_buses
+from API.route_api.services.database import get_all_stops_from_db
 
 from pydantic import BaseModel 
 from fastapi.middleware.cors import CORSMiddleware
@@ -64,3 +68,19 @@ def plan_trip_endpoint(request: TripRequest, trip_date: str = None):
     
     
     return trip_plan
+
+@app.post("/get_stop_coordinates")
+
+def get_stop_coordinates(request: TripRequest):
+
+    all_stops = get_all_stops_from_db()
+
+    pickup_stop = find_closest_stop(request.user_lat, request.user_long, all_stops)
+    dropoff_stop = find_closest_stop(request.dest_lat, request.dest_long, all_stops)
+
+    valid_buses = get_next_buses_for_trip_pair(pickup_stop, dropoff_stop, request.trip_date)
+
+    all_bus_stops_for_valid_buses = get_stops_for_valid_buses(valid_buses, pickup_stop['stop_id'], dropoff_stop['stop_id'])
+
+    return all_bus_stops_for_valid_buses
+
