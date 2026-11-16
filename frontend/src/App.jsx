@@ -49,8 +49,8 @@ function App() {
       //query db/json/etc... for coords (default of invalid or false) (query e.target.value)
       //query output
       // if(valid){
-        //setSLng(-75.9677)
-        //setSLat(42.0893)
+        //setSLng(sLa)
+        //setSLat(sLn)
       //}
       setSLng(-75.9685735)
       setSLat(42.0878788)
@@ -58,11 +58,11 @@ function App() {
       setEnd(e.target.value)
       //query output
       // if(valid){
-        //setELng(-75.9677)
-        //setELat(42.0893)
+        //setELng(sLa)
+        //setELat(sLn)
       //}
-      setSLng(-76.001838)
-      setSLat(42.093673)
+      setELng(-76.001838)
+      setELat(42.093673)
     }
   }
 
