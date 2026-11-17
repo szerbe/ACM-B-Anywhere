@@ -41,7 +41,7 @@ function App() {
     <main>
       <section id="spacer"></section>
       <header>
-        <h1>BU Student Map System</h1>
+        <h1>🚌 BU Bus System</h1>
         <p>Find the best way to get around Binghamton University!</p>
       </header>
 
