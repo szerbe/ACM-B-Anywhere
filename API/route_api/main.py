@@ -5,6 +5,7 @@ from API.route_api.services.location import find_closest_stop
 from API.route_api.services.database import get_next_buses_for_trip_pair
 from API.route_api.services.pathfinder import get_stops_for_valid_buses
 from API.route_api.services.database import get_all_stops_from_db
+from API.route_api.services.location import get_coordinates_from_address
 
 from pydantic import BaseModel 
 from fastapi.middleware.cors import CORSMiddleware
@@ -47,30 +48,35 @@ def test_connection(data: DummyMessage):
     }
 
 
-
+@app.post("/make-address-into-coordinates")
+def address_to_coordinates(request: TripRequest):
+    lat, long = get_coordinates_from_address(request.user_location_name)
+    return {"latitude": lat, "longitude": long}
 
 @app.post("/plan-trip", response_model=TripResponse)
-
 def plan_trip_endpoint(request: TripRequest, trip_date: str = None):
 
-    # 1. Resolve user starting location (Checks if they typed a building name, otherwise uses phone GPS)
-    if request.user_location_name and request.user_location_name.lower() in CAMPUS_BUILDINGS:
-        bldg = CAMPUS_BUILDINGS[request.user_location_name.lower()]
-        user_lat, user_long = bldg["lat"], bldg["long"]
+    if request.user_location_name:
+        user_lat, user_long = get_coordinates_from_address(request.user_location_name)
     else:
         user_lat, user_long = request.user_lat, request.user_long
 
-    # 2. Assign destination coordinates
-    dest_lat, dest_long = request.dest_lat, request.dest_long
+    if request.destination_name:
+        dest_lat, dest_long = get_coordinates_from_address(request.destination_name)
+    else:
+        dest_lat, dest_long = request.dest_lat, request.dest_long
 
-    # 3. Hand everything off to pathfinder.py to compute the full door-to-door trip plan & schedules
+    if user_lat is None or dest_lat is None or user_long is None or dest_long is None:
+        return {"error": "Could not determine coordinates for origin or destination."}, 400
+
+    # Hand everything off to pathfinder.py to compute the full door-to-door trip plan & schedules
     trip_plan = plan_trip(user_lat, user_long, dest_lat, dest_long, trip_date)
     
     
     return trip_plan
 
-@app.post("/get_stop_coordinates")
 
+@app.post("/get_stop_coordinates")
 def get_stop_coordinates(request: TripRequest):
 
     all_stops = get_all_stops_from_db()

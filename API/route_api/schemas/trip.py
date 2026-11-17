@@ -11,7 +11,7 @@ class TripRequest(BaseModel):
     user_lat: Optional[float] = None
     user_long: Optional[float] = None
     
-    destination_name: str  # the address
+    destination_name: Optional[str] = None  # the address
     dest_lat: Optional[float] = None
     dest_long: Optional[float] = None
 
