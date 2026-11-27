@@ -1,0 +1,22 @@
+{
+    "Route Name": "12 Conklin Ave Outbound",
+    "Source": "BCTransit",
+    "Schedule": {
+        "BC Junction": [],
+        "Court/Jay": [],
+        "Court/Fayette": [],
+        "Court/Rutherford": [],
+        "Tompkins/Webster": [],
+        "Tompkins/Jackson": [],
+        "Tompkins/Belden": [],
+        "Conklin/Tompkins": [],
+        "Conklin/Hayes": [],
+        "Conklin/Burr": [],
+        "Conklin/Proctor": [],
+        "Conklin/Bedford": [],
+        "Conklin/Duke": [],
+        "Conklin/Bond": [],
+        "Afton/Conklin": [],
+        "Dewey/Felters": []
+    }
+}
