@@ -1,0 +1,84 @@
+{
+    "3 Park Ave": {
+        "Outbound": "https://broomecountyny.gov/transit/3-park-ave-stops-otb/", 
+        "Inbound": "https://broomecountyny.gov/transit/3-park-ave-stops-inb/", 
+        "Weekday": "https://broomecountyny.gov/transit/3-park-ave-monday-friday/"
+    },
+    "5 Vestal Ave Outbound": {
+        "Stops": "https://broomecountyny.gov/transit/5-vestal-ave-bus-stops-outbound/",
+        "Weekday": "https://broomecountyny.gov/transit/5-vestal-ave-monday-friday-outbound/",
+        "Saturday": "https://broomecountyny.gov/transit/5-vestal-ave-saturday-outbound/",
+        "Sunday": "https://broomecountyny.gov/transit/5-vestal-ave-sunday-outbound/"
+    },
+    "5 Vestal Ave Inbound": {
+        "Stops": "https://broomecountyny.gov/transit/5-vestal-ave-bus-stops-inbound/",
+        "Weekday": "https://broomecountyny.gov/transit/5-vestal-ave-monday-friday-inbound/",
+        "Saturday": "https://broomecountyny.gov/transit/5-vestal-ave-saturday-inbound/",
+        "Sunday": "https://broomecountyny.gov/transit/5-vestal-ave-sunday-inbound/"
+    },
+    "7 Clinton St Outbound": {
+        "Stops": "https://broomecountyny.gov/transit/7-clinton-st-bus-stops-outbound/",
+        "Weekday": "https://broomecountyny.gov/transit/7-clinton-st-monday-friday-outbound/",
+        "Saturday": "https://broomecountyny.gov/transit/7-clinton-st-saturday-outbound/",
+        "Sunday": "https://broomecountyny.gov/transit/7-clinton-st-sunday-outbound/"
+    },
+    "7 Clinton St Inbound": {
+        "Stops": "https://broomecountyny.gov/transit/7-clinton-st-bus-stops-inbound/",
+        "Weekday": "https://broomecountyny.gov/transit/7-clinton-st-monday-friday-inbound/",
+        "Saturday": "https://broomecountyny.gov/transit/7-clinton-st-saturday-inbound/",
+        "Sunday": "https://broomecountyny.gov/transit/7-clinton-st-sunday-inbound/"
+    },
+    "8 Front St Outbound": {
+        "Stops": "https://broomecountyny.gov/transit/8-front-st-bus-stops-outbound/",
+        "Weekday": "https://broomecountyny.gov/transit/8-front-st-monday-friday-outbound/",
+        "Saturday": "https://broomecountyny.gov/transit/8-front-st-saturday-outbound/"
+    },
+    "8 Front St Inbound": {
+        "Stops": "https://broomecountyny.gov/transit/8-front-st-bus-stops-inbound/",
+        "Weekday": "https://broomecountyny.gov/transit/8-front-st-monday-friday-inbound/",
+        "Saturday": "https://broomecountyny.gov/transit/8-front-st-saturday-inbound/"
+    },
+    "12 Conklin Ave Outbound": {
+        "Stops": "https://broomecountyny.gov/transit/12-conklin-ave-bus-stops-outbound/",
+        "Weekday": "https://broomecountyny.gov/transit/12-conklin-ave-monday-friday-outbound/"
+    },
+    "12 Conklin Ave Inbound": {
+        "Stops": "https://broomecountyny.gov/transit/12-conklin-ave-bus-stops-inbound/",
+        "Weekday": "https://broomecountyny.gov/transit/12-conklin-ave-monday-friday-inbound/"
+    },
+    "12+3 Combo": {
+        "Stops": "https://broomecountyny.gov/transit/12-3-combo-bus-stops/",
+        "Saturday": "https://broomecountyny.gov/transit/12-3-combo-saturday/"
+    },
+    "15 Leroy St Outbound": {
+        "Stops": "https://broomecountyny.gov/transit/15-leroy-st-bus-stops-outbound/",
+        "Weekday": "https://broomecountyny.gov/transit/15-leroy-st-monday-friday-outbound/",
+        "Saturday": "https://broomecountyny.gov/transit/15-leroy-st-saturday-outbound/",
+        "Sunday": "https://broomecountyny.gov/transit/15-leroy-st-sunday-outbound/"
+    },
+    "15 Leroy St Inbound": {
+        "Stops": "https://broomecountyny.gov/transit/15-leroy-st-bus-stops-inbound/",
+        "Weekday": "https://broomecountyny.gov/transit/15-leroy-st-monday-friday-inbound/",
+        "Saturday": "https://broomecountyny.gov/transit/15-leroy-st-saturday-inbound/",
+        "Sunday": "https://broomecountyny.gov/transit/15-leroy-st-sunday-inbound/"
+    },
+    "16 BU Express": {
+        "Stops": "https://broomecountyny.gov/transit/16-bu-express-bus-stops-westbound1/",
+        "Weekday": "https://broomecountyny.gov/transit/16-bu-express-monday-friday/"
+    },
+    "47 Vestal Outbound": {
+        "Stops": "https://broomecountyny.gov/transit/47-vestal-endicott-bus-stops-outbound/",
+        "Weekday": "https://broomecountyny.gov/transit/47-vestal-endicott-monday-friday-outbound/",
+        "Saturday": "https://broomecountyny.gov/transit/47-vestal-endicott-saturday-outbound/",
+        "Sunday": "https://broomecountyny.gov/transit/47-vestal-endicott-sunday-outbound/"
+    },
+    "47 Vestal Inbound": {
+        "Stops": "https://broomecountyny.gov/transit/47-vestal-endicott-bus-stops-inbound/",
+        "Weekday": "https://broomecountyny.gov/transit/47-vestal-endicott-monday-friday-inbound/"
+    },
+    "48 BU Oakdale Mall Express": {
+        "Stops": "https://broomecountyny.gov/transit/48-shoppers-special-bus-stops/",
+        "Saturday": "https://broomecountyny.gov/transit/48-shoppers-express-saturday/",
+        "Sunday": "https://broomecountyny.gov/transit/48-shoppers-express-sunday/"
+    }
+}
