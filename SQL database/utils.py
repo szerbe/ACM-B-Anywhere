@@ -1,4 +1,4 @@
-
+#import statements at the bottom
 sun_offset = 4 #the number of columns before Sun in the Trips table
 def json_to_dict(file_name: str, path_is_relative_to_script=False) -> dict: 
     if path_is_relative_to_script:
