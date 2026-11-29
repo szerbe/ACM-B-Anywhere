@@ -176,5 +176,14 @@ def remove_duplicate_trips(verbose=False):
     connection.commit()
 
 
+#import_stops_trips version 2:
+#for each file:
+    #make sure all of the times are 0 or max
+    #create the dictionary
+    #fill in blank times
+    #iterate for each cycle (eg. 6 times = 6 iterations)
+        #for each stop in schedule:
+            #add the stop
+            #fill in the previous stop's "next" if applicable
 
 # import_stops("../Routes/Friday/Campus Shuttle.json", True)

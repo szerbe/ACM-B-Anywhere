@@ -52,7 +52,10 @@ def get_stop_id(name: str) -> int:
 #get all trip IDs that match the given route and stop ID
 def get_trip_ids(stop_id: int, route_id: int) -> list[int]:
     return filter_list_of_tuples(cursor.execute("SELECT id FROM Trips WHERE route_id=? AND stop_id=?", [route_id, stop_id]).fetchall())
-
+#=====stops=====
+#given a stop name, get the coordinates
+def get_stop_coords_n(name: str) -> tuple[float, float]:
+    return cursor.execute("SELECT Lat, Long FROM Stops WHERE Name=?", [name]).fetchone()
 
 #=====trips=====
 #get times for a stop in the specified route
