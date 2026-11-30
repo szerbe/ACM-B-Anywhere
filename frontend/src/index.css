@@ -1,0 +1,40 @@
+:root {
+  --text: #263b35;
+  --intext: #263b35;
+  --text-h1: #005a43;
+  --text-hx: #005a43;
+
+  --box: #ffffff;
+  --bg: #eef5f8;
+  --inbg: #f5f9fb;
+  --border: #cbded9;
+
+  --green: #005a43;
+  --green-hover: #00785a;
+  --light-blue: #d1e3f2;
+
+  --sans: Arial, sans-serif;
+  --heading: Helvetica, Arial, sans-serif;
+
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}

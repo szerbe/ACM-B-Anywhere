@@ -1,0 +1,150 @@
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+}
+
+main {
+  width: min(100% - 32px, 1100px);
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+/* Header */
+header {
+  background: var(--box);
+  text-align: center;
+  padding: 30px 24px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(0, 90, 67, 0.06);
+}
+
+h1 {
+  color: var(--text-h1);
+  font-family: var(--heading);
+  font-size: clamp(26px, 4vw, 36px);
+  margin: 0 0 10px;
+}
+
+header p {
+  font-size: 15px;
+  color: var(--text);
+  margin: 0;
+}
+
+/* Search section */
+.route-search {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 0;
+}
+
+.location-inputs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.location-inputs input {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 18px;
+  background: white;
+  color: var(--intext);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  font-size: 14px;
+}
+
+.location-inputs input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(0, 90, 67, 0.1);
+}
+
+.location-inputs p {
+  color: var(--text);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Find Route button */
+.route-search button {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.route-search button:hover {
+  background: var(--green-hover);
+}
+
+/* Map container */
+.map-container {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  height: 520px;
+  margin: 0;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0, 90, 67, 0.08);
+}
+
+#map-map {
+  height: 100%;
+  width: 100%;
+}
+
+/* Top spacing */
+#spacer {
+  height: 32px;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+  main {
+    width: calc(100% - 24px);
+  }
+
+  header {
+    padding: 24px 16px;
+  }
+
+  .route-search {
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 0;
+  }
+
+  .location-inputs {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .location-inputs input {
+    width: 100%;
+  }
+
+  .route-search button {
+    width: 100%;
+  }
+
+  .map-container {
+    height: 450px;
+  }
+}
