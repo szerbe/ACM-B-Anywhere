@@ -2,6 +2,7 @@ import sys
 import sqlite3
 from pathlib import Path
 from get_data import *
+from time_converter import *
 def open_connection() -> sqlite3.Connection:
     db_path = sys.path[0] + "\\main.db"#the database path, as a string
 
@@ -13,16 +14,17 @@ def open_connection() -> sqlite3.Connection:
 
 #given a dictionary of stops and times, fill in the blank entries by estimating the distance
 #Only works if each stop is either completely filled with times or completely empty. If this is not the case, the function raises an error.
-def fill_in_blank_times(schedule: dict[str, list[str]]) -> dict[str, list[str]]:
+def fill_in_blank_times(schedule: dict[str, list[str]]):
     #find which entries need replacing
     length_set = set()
+    time_list: list[str]
     for time_list in schedule.values():
         length_set.add(len(time_list))
     length_set.discard(0)
     match len(length_set):
-        case 0:
+        case 0:#at this point, all stops have no times
             raise Exception("Cannot infer times form a schedule with no times to infer from")
-        case 1:
+        case 1:#at this point, each stop with >0 times has the same number of times
             pass
         case 2:#at this point, each stop in the schedule either has no times or all times, except for the first entry, which has double times.
             #data validation
@@ -31,23 +33,23 @@ def fill_in_blank_times(schedule: dict[str, list[str]]) -> dict[str, list[str]]:
             is_first = True#is this the first entry in the dictionary?
             for times in schedule.values():
                 if is_first:
-                    if (len(times) != length_list[1]):
-                        raise ValueError("Cannot parse schedule (times must be either completely filled in or completely empty).\nDebug: " + str(len(length_set)))
+                    if (len(times) != length_list[1]):#verify that the first stop has the most times
+                        raise ValueError("Cannot parse schedule (times must be either completely filled in or completely empty).\nDebug: " + str(length_set))
                     is_first = False
-                elif (len(times) != length_list[0]):
-                    raise ValueError("Cannot parse schedule (times must be either completely filled in or completely empty).\nDebug: " + str(len(length_set)))
+                elif (len(times)) and (len(times) != length_list[0]):#verify that this stop does not have the most times
+                    raise ValueError("Cannot parse schedule (times must be either completely filled in or completely empty).\nDebug: " + str(length_set))
                 
                 
             #move half the items in first_stop_list to last_stop_list
             first_stop_list = next(iter(schedule.values()))#a list of the times for the first stop
             first_stop_list_len = len(first_stop_list)
             last_stop_list = []
-            for i in range(1, first_stop_list_len, 2):
+            for i in range(1, first_stop_list_len // 2):#only goes to half the length because the size of the list gets cut in half at the end
                 last_stop_list.append(first_stop_list.pop(i))
             schedule["FIRST_STOP"] = last_stop_list
             schedule[next(iter(schedule.keys()))] = first_stop_list
-        case _:
-            raise Exception("Cannot parse schedule (times must be either completely filled in or completely empty)\nDebug: " + str(len(length_set)))
+        case _:#at this point, each stop with >0 times can have many different numbers of times
+            raise Exception("Cannot parse schedule (times must be either completely filled in or completely empty)\nDebug: " + str(length_set))
     num_times = min(length_set)#the number of times for each stop
     
     #start filling in the blank times now
@@ -82,7 +84,11 @@ def fill_in_blank_times(schedule: dict[str, list[str]]) -> dict[str, list[str]]:
             total_distance += distance
             #normalize distance based on total_distance and time difference. This process is different for each time, so it iterates for all of the times. (the inner indicies in stops)
             for ti in range(num_times):#ti = time index
-                time_diff
+                start_time: struct_time = str_to_time(stops[from_][1][ti])
+                end_time: struct_time = str_to_time(stops[to][1][ti])
+                time_diff_secs: int = time_diff(start_time, end_time)
+                kmps: float = total_distance / time_diff_secs#average km per second that the bus travels
+                #TODO pick up here (compute time per stop based on distance)
             
             #TODO add support for filling in the end
         
