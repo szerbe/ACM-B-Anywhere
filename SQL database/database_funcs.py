@@ -63,6 +63,17 @@ def fill_in_blank_times(schedule: dict[str, list[str]]) -> dict[str, list[str]]:
             raise ValueError("To must be after from (or 0)")
         distances: list[float] = []#distances between stops
         total_distance = 0
+        #regex that matches the time. Looks for:
+        #1-2 digits at the beginning of the string (group 1), followed by
+        #a colon, followed by
+        #2 digits (group 2), followed by
+        #0 or more spaces, followed by
+        #the character 'a' or 'p' (group 3), followed by
+        #the character 'm' (group 3)
+        #re.I makes it ignore the case
+        #see https://regex101.com/ for regex help
+        #time_regex = re.compile(r"\A(\d{1,2}):(\d{2}) *([ap]m)", re.I)
+        
         for si in range(from_, to):#si = stop index
             coord_a: tuple[float, float] = get_stop_coords_n(stops[si][0])
             coord_b: tuple[float, float] = get_stop_coords_n(stops[si+1][0])
