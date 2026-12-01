@@ -45,16 +45,17 @@ def fill_in_blank_times(schedule: dict[str, list[str]]) -> dict[str, list[str]]:
             for i in range(1, first_stop_list_len, 2):
                 last_stop_list.append(first_stop_list.pop(i))
             schedule["FIRST_STOP"] = last_stop_list
+            schedule[next(iter(schedule.keys()))] = first_stop_list
         case _:
             raise Exception("Cannot parse schedule (times must be either completely filled in or completely empty)\nDebug: " + str(len(length_set)))
-    
+    num_times = min(length_set)#the number of times for each stop
     
     #start filling in the blank times now
     last_filled_stop = 0#index of the last stop with filled times (index within `stops`)
     
     stops: list[tuple[str, list[str]]] = list(schedule.items())
     
-    #from_ and to are indicies (both inclusive)
+    #from_ and to are indicies of stops (both inclusive)
     #a `to` value of 0 indicates that this will try to fill the rest of the schedule (until the end)
     def do_the_filling(from_: int, to: int):
         
@@ -62,13 +63,16 @@ def fill_in_blank_times(schedule: dict[str, list[str]]) -> dict[str, list[str]]:
             raise ValueError("To must be after from (or 0)")
         distances: list[float] = []#distances between stops
         total_distance = 0
-        for i in range(from_, to):
-            coord_a: tuple[float, float] = get_stop_coords_n(stops[i][0])
-            coord_b: tuple[float, float] = get_stop_coords_n(stops[i+1][0])
+        for si in range(from_, to):#si = stop index
+            coord_a: tuple[float, float] = get_stop_coords_n(stops[si][0])
+            coord_b: tuple[float, float] = get_stop_coords_n(stops[si+1][0])
             distance = calculate_distance(coord_a[0], coord_a[1], coord_b[0], coord_b[1])
             distances.append(distance)
             total_distance += distance
-            #TODO finish function (time stuff)
+            #normalize distance based on total_distance and time difference. This process is different for each time, so it iterates for all of the times. (the inner indicies in stops)
+            for ti in range(num_times):#ti = time index
+                time_diff
+            
             #TODO add support for filling in the end
         
     for i in range(len(stops)):
