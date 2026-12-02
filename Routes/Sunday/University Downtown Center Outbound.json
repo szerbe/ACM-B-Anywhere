@@ -1,8 +1,0 @@
-{
-    "Route Name": "University Downtown Center Outbound",
-    "Source": "OCCT",
-    "Schedule": {
-        "University Union": [],
-        "University Downtown Center": []
-    }
-}
