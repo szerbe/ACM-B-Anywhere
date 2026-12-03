@@ -1,6 +1,5 @@
 #query data from the database
 #import sqlite3
-
 from database_funcs import *
 connection = open_connection()#see database_funcs
 cursor = connection.cursor()

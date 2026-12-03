@@ -27,7 +27,7 @@ def time_diff(start: struct_time, end: struct_time) -> int:
 
 #add a certain number of seconds to in_time and reutrns the result. in_time remains unchanged.
 #Raises an overflow error if it subtracts below 4:00:00 AM or above 3:59:59 AM
-def add_secs(in_time: struct_time, num_secs: int) -> struct_time:
+def add_secs(in_time: struct_time, num_secs: int | float) -> struct_time:
     in_hr = add_24_if_below_4(in_time.tm_hour)
     total_secs = in_hr*60*60 + in_time.tm_min*60 + in_time.tm_sec
     total_secs += num_secs
