@@ -26,6 +26,9 @@ def plan_trip(user_lat: float, user_long: float, dest_lat: float, dest_long: flo
     
     # Step C: Find the closest bus stop to the final destination GPS coordinates
     dropoff_stop = find_closest_stop(dest_lat, dest_long, all_stops)
+
+    if not pickup_stop or not dropoff_stop:
+        raise ValueError("No bus stops found in database to plan a trip.")
     
     # STEP D: CALCULATE THE THREE SEPARATE DISTANCES
     
@@ -49,10 +52,11 @@ def plan_trip(user_lat: float, user_long: float, dest_lat: float, dest_long: flo
     # Step F: Grab the soonest upcoming bus
     if valid_buses:
         best_route_name = valid_buses[0]["route_name"]
-        next_pickup_time = valid_buses[0]["arrival_time"]
+        next_pickup_time = valid_buses[0]["arrival_time"] or "N/A"  
 
     # Step G: Estimate bus transit travel time (~30 km/h average speed)
     bus_travel_time_minutes = round((bus_trip_km / 30.0) * 60)
+    eta_str = f"Approx. {bus_travel_time_minutes} minutes"
 
     # Step H: Return the comprehensive door-to-door trip plan
     return {
@@ -65,7 +69,8 @@ def plan_trip(user_lat: float, user_long: float, dest_lat: float, dest_long: flo
         "last_mile_walk_km": round(last_mile_km, 2),
         "route_name": best_route_name,
         "pickup_time": next_pickup_time,
-        "bus_eta": f"Approx. {bus_travel_time_minutes} minutes",
+        "bus_eta": eta_str,
+        "eta": eta_str,
         "available_buses_count": len(valid_buses) if valid_buses else 0,
         "available_buses": valid_buses  # <-- Passes the full sorted list of dicts right to the API response!
     }
