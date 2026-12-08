@@ -36,6 +36,11 @@ def test_connection(data: DummyMessage):
         "modified_output": modified_text,
     }
 
+@app.post("/make-address-into-coordinates")
+def address_to_coordinates(request: TripRequest):
+    ulat, ulong = get_coordinates_from_address(request.user_location_name)
+    dlat, dlong = get_coordinates_from_address(request.destination_name)
+    return {"ulatitude": ulat, "ulongitude": ulong, "dlatitude": dlat, "dlongitude": dlong}
 
 @app.post("/plan-trip", response_model=TripResponse)
 def plan_trip_endpoint(request: TripRequest, trip_date: str = None):

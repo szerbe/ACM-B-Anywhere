@@ -4,7 +4,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 
 setWorkerUrl(workerUrl)
 
-export default function BingMap({sLng,sLat,eLng,eLat,/*sroute,droute*/}){        /*Lesson: When using any external APIs/widgets, use useEffect.*/
+export default function BingMap({sLng,sLat,eLng,eLat,route}){        /*Lesson: When using any external APIs/widgets, use useEffect.*/
   const ref = useRef(null); /*source: https://react.dev/learn/synchronizing-with-effects*/
 
   useEffect(()=>{           /*Usage: keep outside App and ensure ref remains intact*/
@@ -14,13 +14,13 @@ export default function BingMap({sLng,sLat,eLng,eLat,/*sroute,droute*/}){       
           center: [-75.9685735,42.0878788],
           zoom: 14,
       });
-      const startmarker = new Marker()
+      const startmarker = new Marker({ color: "#00FF00" })
         .setLngLat([sLng,sLat])
         .addTo(map);
-      const endmarker = new Marker()
+      const endmarker = new Marker({ color: "#ff0000" })
         .setLngLat([eLng,eLat])
         .addTo(map);
-      const startTrip = {
+      const trip = {
         'type': 'FeatureCollection',
         'features': [
           {
@@ -28,44 +28,18 @@ export default function BingMap({sLng,sLat,eLng,eLat,/*sroute,droute*/}){       
             'geometry':{
               'type': 'LineString',
               'properties': {},
-              'coordinates':[//sroute
-                [-75.9685735, 42.0878788],
-                [-75.967960, 42.087776],
-                [-75.967530, 42.087479],
-                [-75.967476, 42.087280],
-                [-75.9671793, 42.0870793]
-              ]}}]
-      }
-      const destTrip = {
-        'type': 'FeatureCollection',
-        'features': [
-          {
-            'type':'Feature',
-            'geometry':{
-              'type': 'LineString',
-              'properties': {},
-              'coordinates':[ //droute
-                [-76.002971, 42.093211],
-                [-76.003084, 42.093395],
-                [-76.002456, 42.093550],
-                [-76.002436, 42.094128],
-                [-76.001137, 42.094236],
-                [-76.001838,42.093673]
-              ]}}]
+              'coordinates': route
+            }}]
       }
       map.on('load', ()=>{
-        map.addSource('startLineString', {
+        map.addSource('tLineString', {
           'type':'geojson',
-          'data': startTrip
-        });
-        map.addSource('destLineString', {
-          'type':'geojson',
-          'data': destTrip
+          'data': trip
         });
         map.addLayer({
-          'id': 'sLineString',
+          'id': 'tLineString',
           'type': 'line',
-          'source': 'startLineString',
+          'source': 'tLineString',
           'layout':{
             'line-join': 'round',
             'line-cap': 'round'
@@ -75,20 +49,7 @@ export default function BingMap({sLng,sLat,eLng,eLat,/*sroute,droute*/}){       
             'line-width': 5
           }
         });
-        map.addLayer({
-          'id': 'dLineString',
-          'type': 'line',
-          'source': 'destLineString',
-          'layout':{
-            'line-join': 'round',
-            'line-cap': 'round'
-          },
-          'paint': {
-            'line-color': '#93BFE4',
-            'line-width': 5
-          }
-        });
       });
-  },[sLng,sLat,eLng,eLat,/*sroute,droute*/]);
+  },[sLng,sLat,eLng,eLat,route]);
   return <div ref={ref} id ="map-map"/>;    /*ref and map-map terms can be renamed, but must stay consistent*/
 }
