@@ -25,13 +25,13 @@
             "9:35 PM"
         ],
         "Physical Facilities": [],
-        "Bunn Hill / Bunn Hill Access Rd": [],
-        "Chuck E Cheese / Vestal Parkway": [],
+        "Bunn Hill & Bunn Hill Access Rd": [],
+        "Chuck E Cheese & Vestal Parkway": [],
         "Riviera Ridge Stop #1": [],
         "Riviera Ridge Stop #2": [],
         "Hollybrook": [],
         "Burris Rd & Rano Blvd": [],
-        "Target / Parkway Plaza": [
+        "Target & Parkway Plaza": [
             "12:09 PM",
             "1:09 PM",
             "2:09 PM",
@@ -43,8 +43,8 @@
             "8:09 PM",
             "9:09 PM"
         ],
-        "Barnes & Noble / Town Square Mall Stop #1": [],
-        "Walmart / Town Square Mall Stop #2": [
+        "Barnes & Noble & Town Square Mall Stop #1": [],
+        "Walmart & Town Square Mall Stop #2": [
             "12:15 PM",
             "1:15 PM",
             "2:15 PM",
@@ -72,6 +72,6 @@
         "Willow Point": [],
         "Westminster Gardens": [],
         "Campus Plaza": [],
-        "Hinman / Academic A": []
+        "Hinman & Academic A": []
     }
 }
