@@ -2,7 +2,7 @@
 #What it does: The primary entry point for the FastAPI server. Sets up the application routes, handles location resolution (building names to coordinates), and coordinates pathfinding.
 
 from pydantic import BaseModel
-from typing import Optional
+from typing import Optional, Dict, List, Any
 from datetime import datetime
 
 class TripRequest(BaseModel):
@@ -24,3 +24,10 @@ class TripResponse(BaseModel):
     pickup_time: str
     eta: str
     available_buses: list = []
+    user_location: Optional[Dict[str, float]] = None
+    final_destination: Optional[Dict[str, float]] = None
+    first_mile_walk_km: Optional[float] = None
+    bus_trip_km: Optional[float] = None
+    last_mile_walk_km: Optional[float] = None
+    bus_eta: Optional[str] = None
+    available_buses_count: Optional[int] = None
