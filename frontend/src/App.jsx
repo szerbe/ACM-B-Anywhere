@@ -187,6 +187,10 @@ function App() {
         setSLng(data.user_location.long)
         setELat(data.final_destination.lat)
         setELng(data.final_destination.long)
+        //let tmp = data.pickup_stop
+        //while (tmp != data.dropoff_stop){
+        //  
+        //}
       })
       .catch(error => {
         console.error('Error:', error);
