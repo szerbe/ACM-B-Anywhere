@@ -7,6 +7,18 @@
 
  Finally, the route(s) is outputted to the user.
 
+
+# How to run backend
+ # Downloads:
+  Download FastAPI, uvicorn, and pydantic (usually insatlled with FastAPI)
+  pip install fastapi uvicorn pydantic
+ # Command to run
+  While in the ACM project directory run:
+  python3 -m venv .venv
+  source .venv/bin/activate
+  uvicorn API.route_api.main:app --reload
+
+
 # What stuff does
   ## trip.py
    Creates TripRequest and TripRespone classes.
