@@ -1,0 +1,9 @@
+{
+    "Route Name": "University Downtown Center Inbound",
+    "Source": "OCCT",
+    "Schedule": {
+        "University Downtown Center": [],
+        "Academic A & Hinman": [],
+        "University Union": []
+    }
+}

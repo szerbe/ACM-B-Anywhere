@@ -1,0 +1,60 @@
+{
+    "Route Name": "Downtown Southside Inbound",
+    "Source": "OCCT",
+    "Schedule": {
+        "Visions Memorial Arena": [],
+        "Court & Hawley Streets": [],
+        "Henry & Water Streets": [],
+        "Henry & Chenango Streets  &  BC Junction Bus Terminal": [],
+        "Fayette & Henry Streets  &  Mirabito Stadium": [],
+        "Henry & Liberty Streets": [],
+        "Webster Street": [],
+        "Jackson Street": [],
+        "Tompkins St & Conklin Av": [
+            "11:21 AM",
+            "12:26 PM",
+            "2:26 PM",
+            "4:16 PM",
+            "6:56 PM",
+            "9:01 PM"
+        ],
+        "Alfred Street": [],
+        "Telegraph Street": [],
+        "Park Diner  &  High Street": [],
+        "Livingston Street": [],
+        "Tremont Avenue": [],
+        "South Washington Street": [
+            "11:25 AM",
+            "12:30 PM",
+            "2:30 PM",
+            "4:20 PM",
+            "7:00 PM",
+            "9:05 PM"
+        ],
+        "Hinman & Academic A": [],
+        "University Union": [
+            "11:35 AM",
+            "12:40 PM",
+            "2:40 PM",
+            "4:30 PM",
+            "7:10 PM",
+            "9:15 PM"
+        ],
+        "University Downtown Center": [
+            "11:10 AM",
+            "12:15 PM",
+            "2:15 PM",
+            "4:05 PM",
+            "6:45 PM",
+            "8:50 PM"
+        ],
+        "BC Junction & Henry & Chenango Streets": [
+            "11:18 AM",
+            "12:23 PM",
+            "2:23 PM",
+            "4:13 PM",
+            "6:53 PM",
+            "8:58 PM"
+        ]
+    }
+}

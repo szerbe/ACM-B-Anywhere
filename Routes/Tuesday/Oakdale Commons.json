@@ -1,0 +1,37 @@
+{
+    "Route Name": "Oakdale Commons",
+    "Source": "OCCT",
+    "Schedule": {
+        "University Union": [
+            "2:30 PM",
+            "3:00 PM",
+            "4:30 PM",
+            "5:00 PM",
+            "6:30 PM",
+            "7:00 PM",
+            "8:30 PM",
+            "9:00 PM"
+        ],
+        "Physical Facilities": [],
+        "Bunn Hill & Bunn Hill Access Rd": [],
+        "Aldi": [
+            "2:39 PM",
+            "4:39 PM",
+            "6:39 PM",
+            "8:39 PM"
+        ],
+        "Oakdale Commons": [
+            "2:45 PM",
+            "4:45 PM",
+            "6:45 PM",
+            "8:45 PM"
+        ],
+        "Wegmans": [
+            "2:48 PM",
+            "4:48 PM",
+            "6:48 PM",
+            "8:48 PM"
+        ],
+        "Hinman & Academic A": []
+    }
+}

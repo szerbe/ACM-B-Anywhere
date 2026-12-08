@@ -1,0 +1,10 @@
+{
+    "Route Name": "Westside Late Nite Inbound",
+    "Source": "OCCT",
+    "Schedule": {
+        "University Downtown Center": [],
+        "Murray Street": [],
+        "Floral Ave & Main St": [],
+        "University Union": []
+    }
+}
