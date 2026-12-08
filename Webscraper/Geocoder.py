@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 from latlng import LatlngClient
 
@@ -33,6 +34,23 @@ def main():
 
     with open(str(parentDir)+"/Routes/Stops.json", 'w') as f:
         json.dump(stopDict, f, indent=4)
-    print(stopDict[0])
+
+# Gets all the stops in the database, cleans them, and saves them in their original files
+def clean():
+    for day in daysOfWeek:
+        for file in Path(str(parentDir)+"/Routes/"+day).iterdir():
+            with open(file, 'r') as f:
+                print(file)
+                newDict = {}
+                route = json.load(f)
+                for stop in route["Schedule"]:
+                    newStop = formatString(stop)
+                    newDict[newStop] = route["Schedule"][stop]
+                route["Schedule"] = newDict
+            with open(file, 'w') as f:
+                json.dump(route, f, indent=4)
+
+def formatString(s):
+    return re.sub(r"\([^()]*\)", "", s.replace(" / ", " & ").replace("/ ", " & ").replace(" /", " & ").replace("/", " & ").replace("-", " & ").replace(r"\*", ""))
 
 main()

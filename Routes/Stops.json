@@ -1,331 +1,1571 @@
 {
+    "Dewey & Felters": [
+        42.098034999999996,
+        -75.876045
+    ],
+    "Montour & Saratoga": [
+        42.09888,
+        -75.87972
+    ],
+    "Saratoga & Afton": [
+        42.09923,
+        -75.87859
+    ],
+    "Afton & Conklin": [
+        42.100055,
+        -75.87879000000001
+    ],
+    "Conklin & Bond": [
+        42.09944,
+        -75.88101
+    ],
+    "Conklin & Duke": [
+        42.09862,
+        -75.8837
+    ],
+    "Conklin & Bedford": [
+        42.097894999999994,
+        -75.88561999999999
+    ],
+    "Conklin & Burr": [
+        42.09665,
+        -75.88823
+    ],
+    "Conklin & Baldwin": [
+        42.09665,
+        -75.89079
+    ],
+    "Conklin & Tompkins": [
+        null,
+        null
+    ],
+    "Tompkins & Belden": [
+        42.09667,
+        -75.89453
+    ],
+    "Tompkins & Jackson": [
+        42.09788,
+        -75.8951
+    ],
+    "Tompkins & Webster": [
+        42.099239999999995,
+        -75.89573999999999
+    ],
+    "Court & Liberty": [
+        null,
+        null
+    ],
+    "Court & Chapman": [
+        null,
+        null
+    ],
+    "Court & Stuyvesant": [
+        null,
+        null
+    ],
+    "Court & Jay": [
+        null,
+        null
+    ],
+    "BC Junction": [
+        null,
+        null
+    ],
+    "Court & Fayette": [
+        null,
+        null
+    ],
+    "Court & Rutherford": [
+        null,
+        null
+    ],
+    "Conklin & Hayes": [
+        42.096745,
+        -75.890305
+    ],
+    "Conklin & Proctor": [
+        42.097355,
+        -75.88678999999999
+    ],
+    "BU Union": [
+        null,
+        null
+    ],
+    "BU & Tennis Courts": [
+        null,
+        null
+    ],
+    "Bunn Hill & NY 434 Southside": [
+        null,
+        null
+    ],
+    "Bunn Hill & NY434 Northside": [
+        null,
+        null
+    ],
+    "Vestal & Old Lane": [
+        42.09791,
+        -75.96967000000001
+    ],
+    "Floral & New York": [
+        42.10703,
+        -75.962905
+    ],
+    "Floral & Ackley": [
+        42.10744,
+        -75.96032
+    ],
+    "Floral & Baldwin": [
+        42.107845,
+        -75.95721
+    ],
+    "Floral & Willow": [
+        42.108194999999995,
+        -75.95430999999999
+    ],
+    "Floral & Burbank": [
+        42.10855,
+        -75.95226500000001
+    ],
+    "Division & Burbank": [
+        42.105779999999996,
+        -75.952185
+    ],
+    "Division & Cleveland": [
+        42.105959999999996,
+        -75.94839999999999
+    ],
+    "Division & West End": [
+        42.105975,
+        -75.94625500000001
+    ],
+    "Schubert & Matthews": [
+        42.106300000000005,
+        -75.94299
+    ],
+    "Schubert & Crestmont": [
+        42.10575,
+        -75.94176
+    ],
+    "Minden & Schubert": [
+        42.105035,
+        -75.94074
+    ],
+    "Minden & Jerome": [
+        42.10348,
+        -75.94074
+    ],
+    "Helen & Druid": [
+        42.10213,
+        -75.94059
+    ],
+    "Helen & Highland": [
+        42.10014,
+        -75.94038
+    ],
+    "Highland & Kneeland": [
+        42.100314999999995,
+        -75.93779
+    ],
+    "Highland & Beethoven": [
+        42.1005,
+        -75.93523
+    ],
+    "Beethoven & Jefferson": [
+        42.09941,
+        -75.935105
+    ],
+    "Beethoven & Seminary": [
+        42.097565,
+        -75.934905
+    ],
+    "Beethoven & Leroy": [
+        42.09531,
+        -75.93464
+    ],
+    "Leroy & Laurel": [
+        42.09573,
+        -75.930835
+    ],
+    "Leroy & Millard": [
+        42.095895,
+        -75.929135
+    ],
+    "Leroy & Chestnut": [
+        42.09573,
+        -75.92672
+    ],
+    "Leroy & Chapin": [
+        42.095600000000005,
+        -75.92382
+    ],
+    "Leroy & Oak": [
+        42.095365,
+        -75.92106000000001
+    ],
+    "Front & Leroy": [
+        42.080195,
+        -76.06735
+    ],
+    "Washington & Stuart": [
+        null,
+        null
+    ],
+    "Hawley & Court": [
+        null,
+        null
+    ],
+    "Burbank & Floral": [
+        42.10855,
+        -75.95226500000001
+    ],
+    "BC Junction 15 Leroy St": [
+        null,
+        null
+    ],
+    "Court & State": [
+        null,
+        null
+    ],
+    "Main & Front": [
+        41.94131,
+        -75.61902
+    ],
+    "Oak & Main": [
+        41.948675,
+        -75.5957
+    ],
+    "Oak & Seminary": [
+        42.096695,
+        -75.92135999999999
+    ],
+    "Oak & Leroy": [
+        42.095365,
+        -75.92106000000001
+    ],
+    "Leroy & Murray": [
+        42.095385,
+        -75.922545
+    ],
+    "Leroy & Beethoven": [
+        42.09531,
+        -75.93464
+    ],
+    "Highland & Helen": [
+        42.10014,
+        -75.94038
+    ],
+    "Helen & Jerome": [
+        42.103579999999994,
+        -75.94066000000001
+    ],
+    "Helen & Schubert": [
+        42.10461,
+        -75.93966
+    ],
+    "Schubert & Crary": [
+        42.10624,
+        -75.94412
+    ],
+    "Schubert & West End": [
+        42.10607,
+        -75.946265
+    ],
+    "Floral & Roberts": [
+        42.107985,
+        -75.95614499999999
+    ],
+    "Floral & Harrison": [
+        42.1077,
+        -75.95836
+    ],
+    "Floral & Charles": [
+        42.107429999999994,
+        -75.96039
+    ],
+    "Floral & Cook": [
+        42.10705,
+        -75.96376000000001
+    ],
+    "BU & Power Plant": [
+        null,
+        null
+    ],
+    "BU School of Management": [
+        null,
+        null
+    ],
+    "BU Mohawk Bldg": [
+        null,
+        null
+    ],
+    "Washington &  Stuart": [
+        null,
+        null
+    ],
+    "Hawley &  Washington": [
+        null,
+        null
+    ],
+    "Court & Water": [
+        null,
+        null
+    ],
+    "Main &  Front": [
+        41.94131,
+        -75.61902
+    ],
+    "Main & Oak": [
+        41.948675,
+        -75.5957
+    ],
+    "Main & Chapin": [
+        null,
+        null
+    ],
+    "Main &  Mather": [
+        null,
+        null
+    ],
+    "Main &  Crandall": [
+        null,
+        null
+    ],
+    "Main &  Cedar": [
+        null,
+        null
+    ],
+    "Main &  Schiller": [
+        null,
+        null
+    ],
+    "Main &  Orton": [
+        null,
+        null
+    ],
+    "Main &  Glenwood": [
+        42.070875,
+        -76.04623000000001
+    ],
+    "Main &  Crestmont": [
+        null,
+        null
+    ],
+    "Main &  Crary": [
+        null,
+        null
+    ],
+    "Floral &  Main": [
+        null,
+        null
+    ],
+    "Floral & West End": [
+        42.109700000000004,
+        -75.946725
+    ],
+    "Floral &  Cleveland": [
+        42.10904,
+        -75.948875
+    ],
+    "Floral &  Burbank": [
+        42.10855,
+        -75.95226500000001
+    ],
+    "Floral &  Harrison": [
+        42.1077,
+        -75.95836
+    ],
+    "Floral &  St Charles": [
+        42.107429999999994,
+        -75.96039
+    ],
+    "\tFloral &  Main": [
+        null,
+        null
+    ],
+    "Ross Park Zoo": [
+        null,
+        null
+    ],
+    "Morgan & Earle": [
+        null,
+        null
+    ],
+    "Morgan & Kane": [
+        null,
+        null
+    ],
+    "Morgan & Spurr": [
+        null,
+        null
+    ],
+    "Morgan & Mary": [
+        null,
+        null
+    ],
+    "Morgan & Park": [
+        null,
+        null
+    ],
+    "Park  & Maria Manor": [
+        null,
+        null
+    ],
+    "Park & Corbett": [
+        null,
+        null
+    ],
+    "Park & Sherwood": [
+        null,
+        null
+    ],
+    "Park & Guilfoyle": [
+        null,
+        null
+    ],
+    "Park & Morris": [
+        null,
+        null
+    ],
+    "Park & General Hospital": [
+        null,
+        null
+    ],
+    "Park & Vestal": [
+        42.065885,
+        -76.11083500000001
+    ],
+    "Vestal & Mitchell": [
+        null,
+        null
+    ],
+    "Vestal & Mary": [
+        null,
+        null
+    ],
+    "Vestal  & Vine": [
+        null,
+        null
+    ],
+    "Mitchell & General Hospital": [
+        null,
+        null
+    ],
+    "Pennsylvania & Manier": [
+        null,
+        null
+    ],
+    "Vestal  & Tremont": [
+        null,
+        null
+    ],
+    "Tremont  & State St on ramp": [
+        null,
+        null
+    ],
+    "Susquehanna  & Exchange": [
+        null,
+        null
+    ],
+    "Carroll & Lisle": [
+        null,
+        null
+    ],
+    "Carroll &  Court": [
+        null,
+        null
+    ],
+    "Carroll & Hawley": [
+        null,
+        null
+    ],
+    "Exchange &  Susquehanna": [
+        null,
+        null
+    ],
+    "Conklin & Tremont": [
+        null,
+        null
+    ],
+    "Conklin & Mill": [
+        null,
+        null
+    ],
+    "Conklin & High": [
+        null,
+        null
+    ],
+    "Telegraph & Conklin": [
+        null,
+        null
+    ],
+    "Telegraph & Vestal": [
+        null,
+        null
+    ],
+    "Vestal & Carlton": [
+        null,
+        null
+    ],
+    "Vestal & Mill": [
+        42.09791,
+        -75.96967000000001
+    ],
+    "Mill & McNamara": [
+        null,
+        null
+    ],
+    "Mill & Newton": [
+        null,
+        null
+    ],
+    "Newton & Genesee": [
+        null,
+        null
+    ],
+    "Newton  & Tremont": [
+        null,
+        null
+    ],
+    "Duane & James": [
+        null,
+        null
+    ],
+    "James & Mary": [
+        null,
+        null
+    ],
+    "James &  S. Washington": [
+        null,
+        null
+    ],
+    "S. Washington  & Morris": [
+        null,
+        null
+    ],
+    "S. Washington  & Sherwood": [
+        null,
+        null
+    ],
+    "S. Washington  & Woodland": [
+        null,
+        null
+    ],
+    "S. Washington  & Morgan": [
+        null,
+        null
+    ],
+    "Vestal Pkwy E & University Square": [
+        null,
+        null
+    ],
+    "Campus Plaza": [
+        null,
+        null
+    ],
+    "Vestal & Gates": [
+        42.100849999999994,
+        -75.98572
+    ],
+    "Vestal & Commerce": [
+        42.10271,
+        -75.9909
+    ],
+    "Jensen & Vestal Rd": [
+        42.096625,
+        -75.99573
+    ],
+    "Jensen & Brentwood": [
+        42.10122,
+        -75.9957
+    ],
+    "Jensen & Stewart": [
+        42.098169999999996,
+        -75.99588
+    ],
+    "Jensen & NY 434": [
+        null,
+        null
+    ],
+    "Jensen & Parkway Plaza East Entrance": [
+        null,
+        null
+    ],
+    "Burris & Riviera Ridge": [
+        null,
+        null
+    ],
+    "Burris & Royal": [
+        42.091685,
+        -76.00005
+    ],
+    "Burris & Rano": [
+        42.09129,
+        -76.00266500000001
+    ],
+    "Rano & Parkway Plaza": [
+        null,
+        null
+    ],
+    "Parkway Plaza & Target": [
+        null,
+        null
+    ],
+    "Parkway Plaza & Price Rite": [
+        null,
+        null
+    ],
+    "Parkway Plaza & PetSmart": [
+        null,
+        null
+    ],
+    "Sycamore & Stewart": [
+        42.096135000000004,
+        -76.00471999999999
+    ],
+    "Lourdes Vestal": [
+        null,
+        null
+    ],
+    "Town Square Mall & Barnes&Noble": [
+        null,
+        null
+    ],
+    "Town Square Mall & TJ Maxx": [
+        null,
+        null
+    ],
+    "African & Vestal Pkwy": [
+        42.09713,
+        -76.01468
+    ],
+    "Vestal Rd & African": [
+        42.09713,
+        -76.01468
+    ],
+    "Vestal Rd  & Maple": [
+        42.09708,
+        -76.023665
+    ],
+    "Vestal  & Oak": [
+        42.097170000000006,
+        -76.02612
+    ],
+    "North & N McKinley": [
+        42.10535,
+        -76.044925
+    ],
+    "Washington & Broad": [
+        42.10067,
+        -76.04803
+    ],
+    "Washington & Murray Hill": [
+        42.082595,
+        -75.95841
+    ],
+    "Washington Country Club": [
+        null,
+        null
+    ],
+    "Country Club & Deerfield": [
+        42.08556,
+        -75.95499
+    ],
+    "Country Club & Plaza": [
+        null,
+        null
+    ],
+    "Plaza & Meadows Apts": [
+        null,
+        null
+    ],
+    "Plaza & Executive Plaza Dr": [
+        null,
+        null
+    ],
+    "University Plaza": [
+        null,
+        null
+    ],
+    "Vestal Ave & Normandy Ct": [
+        42.0916,
+        -75.94593
+    ],
+    "Vestal & Larchmont": [
+        42.08907,
+        -75.94167999999999
+    ],
+    "Vestal & Jutland": [
+        42.087135,
+        -75.937785
+    ],
+    "Vestal & Hawthorne": [
+        42.086075,
+        -75.933105
+    ],
+    "Vestal & Clifton": [
+        42.08566,
+        -75.93044
+    ],
+    "Vestal & Edgebrook": [
+        42.085095,
+        -75.92798
+    ],
+    "Vestal & Denton": [
+        42.08487,
+        -75.92554
+    ],
+    "Vestal & Brookfield": [
+        42.085915,
+        -75.921315
+    ],
+    "Vestal & Rush Ave": [
+        null,
+        null
+    ],
+    "Vestal & Pennsylvania": [
+        null,
+        null
+    ],
+    "Vestal & Vine": [
+        null,
+        null
+    ],
+    "Vestal & Tremont": [
+        null,
+        null
+    ],
+    "Vestal & Mill St": [
+        42.09791,
+        -75.96967000000001
+    ],
+    "Vestal & Telegraph": [
+        null,
+        null
+    ],
+    "Telegraph & Lucy": [
+        null,
+        null
+    ],
+    "Conklin & Livingston": [
+        null,
+        null
+    ],
+    "Hawley & Exchange": [
+        null,
+        null
+    ],
+    "Carroll & Court": [
+        null,
+        null
+    ],
+    "Vestal & Livingston": [
+        null,
+        null
+    ],
+    "Vestal & New": [
+        null,
+        null
+    ],
+    "Vestal & Rush": [
+        null,
+        null
+    ],
+    "Vestal & Ivanhoe": [
+        42.08652,
+        -75.93536
+    ],
+    "Vestal & NY 434": [
+        null,
+        null
+    ],
+    "300 Plaza Dr": [
+        null,
+        null
+    ],
+    "500 Plaza Dr": [
+        null,
+        null
+    ],
+    "Country Club & Clubhouse": [
+        42.08716,
+        -75.95539
+    ],
+    "Country Club & Washington": [
+        42.08301,
+        -75.95415
+    ],
+    "Washington & Midvale": [
+        42.08277,
+        -75.9553
+    ],
+    "Washington & Lehigh": [
+        42.08244,
+        -75.95973
+    ],
+    "Oakdale Commons & Oakdale Pizza\n\u00a0\n": [
+        null,
+        null
+    ],
+    "Oakdale Commons & Career and Community Services": [
+        null,
+        null
+    ],
+    "Oakdale Commons & Dave&Busters": [
+        null,
+        null
+    ],
+    "Harry L &  Shopping Plaza": [
+        null,
+        null
+    ],
+    "Harry L & Northside Park": [
+        null,
+        null
+    ],
+    "Harry L & N Harrison": [
+        42.12272,
+        -75.95974
+    ],
+    "Harry L & N Broad": [
+        42.12294,
+        -75.95697999999999
+    ],
+    "Harry L & Jay": [
+        42.12306,
+        -75.95495
+    ],
+    "Harry L  & Myrtle": [
+        42.122550000000004,
+        -75.953665
+    ],
+    "Harry L  & Lester": [
+        42.12147,
+        -75.950455
+    ],
+    "Harry L & Virginia": [
+        42.1214,
+        -75.949225
+    ],
+    "Harry L & Airport": [
+        42.122175,
+        -75.946215
+    ],
+    "Gannett & Pavillion": [
+        null,
+        null
+    ],
+    "Airport Rd Complex at 33 Lewis Rd ": [
+        null,
+        null
+    ],
+    "Prospect & Columbus": [
+        42.116945,
+        -75.943055
+    ],
+    "Prospect & Glenwood": [
+        42.11599,
+        -75.941035
+    ],
+    "Glenwood & Downs": [
+        42.114455,
+        -75.94021000000001
+    ],
+    "Glenwood  & Miles": [
+        42.11325,
+        -75.939725
+    ],
+    "Glenwood  & Belknap": [
+        42.111965,
+        -75.93887000000001
+    ],
+    "Clinton & Glenwood": [
+        42.110965,
+        -75.93834
+    ],
+    "Clinton & Wilson": [
+        42.10937,
+        -75.93519
+    ],
+    "Clinton & Holland": [
+        42.10836,
+        -75.9332
+    ],
+    "Clinton & Jarvis": [
+        42.10674,
+        -75.929765
+    ],
+    "Clinton & Charles": [
+        42.10627,
+        -75.92825
+    ],
+    "Clinton & Crandall": [
+        42.105835,
+        -75.925865
+    ],
+    "Clinton & Titchner": [
+        null,
+        null
+    ],
+    "Clinton & Murray": [
+        null,
+        null
+    ],
+    "Clinton & Oak": [
+        null,
+        null
+    ],
+    "Clinton & Front": [
+        null,
+        null
+    ],
+    "Water & E Clinton": [
+        null,
+        null
+    ],
+    "Oakdale Mall & Arby\u2019s": [
+        null,
+        null
+    ],
+    "Glenwood & Prospect": [
+        42.11599,
+        -75.941035
+    ],
+    "Front & North": [
+        42.085485,
+        -76.05393000000001
+    ],
+    "Front & Gerard": [
+        null,
+        null
+    ],
+    "Clinton St & Mygatt": [
+        42.105265,
+        -75.92226
+    ],
+    "Clinton & St. Cyril": [
+        42.10586,
+        -75.925345
+    ],
+    "Clinton & Hudson": [
+        42.106085,
+        -75.92732000000001
+    ],
+    "Clinton & Colfax": [
+        42.10765,
+        -75.9318
+    ],
+    "Clinton & Janette": [
+        42.1103,
+        -75.93698
+    ],
+    "Glenwood & Julian": [
+        42.11268,
+        -75.93914000000001
+    ],
+    "Glenwood & Judson": [
+        42.114575,
+        -75.94008500000001
+    ],
+    "Glenwood & True": [
+        42.11762,
+        -75.94047
+    ],
+    "Glenwood & Sunset": [
+        42.12184,
+        -75.93733
+    ],
+    "Glenwood & Maiden": [
+        42.127015,
+        -75.932845
+    ],
+    "Legacy Bay & Bldg G & H": [
+        null,
+        null
+    ],
+    "Legacy Bay & Bldg U & V": [
+        null,
+        null
+    ],
+    "Legacy Bay & Bldg 56 & 59": [
+        null,
+        null
+    ],
+    "Legacy Bay & Community Bldg": [
+        null,
+        null
+    ],
+    "Legacy Bay & Bldg 12 & 15": [
+        null,
+        null
+    ],
+    "Legacy Bay": [
+        null,
+        null
+    ],
+    "Glenwood & BOCES": [
+        null,
+        null
+    ],
+    "Glenwood & Broome DDSO": [
+        null,
+        null
+    ],
+    "Glenwood & Sowden": [
+        42.11762,
+        -75.94047
+    ],
+    "Prospect & Merrill": [
+        42.116455,
+        -75.942195
+    ],
+    "Prospect & Airport": [
+        42.118365,
+        -75.945765
+    ],
+    "Lester & I86 Overpass": [
+        null,
+        null
+    ],
+    "Harry L & Albany": [
+        42.12201,
+        -75.951665
+    ],
+    "Harry L & Pearl": [
+        42.12222,
+        -75.95272
+    ],
+    "Harry L & Myrtle": [
+        42.122550000000004,
+        -75.953665
+    ],
+    "Harry L & N Arch": [
+        42.122969999999995,
+        -75.957275
+    ],
+    "Harry L & N Hudson St": [
+        42.122780000000006,
+        -75.960845
+    ],
+    "Harry L & Small Mall": [
+        null,
+        null
+    ],
+    "Harry L Dr Friendly\u2019s": [
+        null,
+        null
+    ],
+    "Chenango Park & Ride": [
+        null,
+        null
+    ],
+    "Chenango Bridge & Oak Dr": [
+        42.168745,
+        -75.877815
+    ],
+    "Chenango Bridge & UMA": [
+        null,
+        null
+    ],
+    "Chenango Bridge & Matthews": [
+        null,
+        null
+    ],
+    "Front & Chenango Bridge Rd": [
+        42.168215000000004,
+        -75.887775
+    ],
+    "Front & Bishop": [
+        42.165605,
+        -75.89004
+    ],
+    "Front & Councilman": [
+        42.163754999999995,
+        -75.89168000000001
+    ],
+    "Front & Fuller": [
+        42.161024999999995,
+        -75.894105
+    ],
+    "Front & Northgate": [
+        null,
+        null
+    ],
+    "Front & Nimmonsburg": [
+        null,
+        null
+    ],
+    "Front & Smith Hill": [
+        null,
+        null
+    ],
+    "Front & Morningside": [
+        42.14201,
+        -75.903795
+    ],
+    "Front & North College": [
+        42.136835000000005,
+        -75.90504999999999
+    ],
+    "Achieve ": [
+        null,
+        null
+    ],
+    "County Jail ": [
+        null,
+        null
+    ],
+    "S College Dr & Lot 1": [
+        null,
+        null
+    ],
+    "S College Dr & Lot 3": [
+        null,
+        null
+    ],
+    "N. College & Pavilion": [
+        null,
+        null
+    ],
+    "Front & Manor": [
+        42.13067,
+        -75.9059
+    ],
+    "Front & Old Front St": [
+        42.12657,
+        -75.90715499999999
+    ],
+    "Front & Franklin": [
+        41.945679999999996,
+        -75.60544999999999
+    ],
+    "Front & Valley St": [
+        null,
+        null
+    ],
+    "Front & Winding Way": [
+        null,
+        null
+    ],
+    "Front & Main": [
+        41.94131,
+        -75.61902
+    ],
+    "Court & Washington": [
+        null,
+        null
+    ],
+    "Front  & McDonald": [
+        null,
+        null
+    ],
+    "Front & Valley": [
+        null,
+        null
+    ],
+    "Front  & Boland": [
+        42.137195000000006,
+        -75.905
+    ],
+    "Front & N Morningside": [
+        42.14201,
+        -75.903795
+    ],
+    "Front & Riverview": [
+        null,
+        null
+    ],
+    "Front & Wallace": [
+        42.14505,
+        -75.9028
+    ],
+    "Front & Ethel": [
+        42.1473,
+        -75.900975
+    ],
+    "Front  & Nimmonsburg Square": [
+        null,
+        null
+    ],
+    "Front & Quinn": [
+        42.162695,
+        -75.89260999999999
+    ],
+    "Front & Merrill": [
+        42.16417,
+        -75.891155
+    ],
+    "Front &  Gabor": [
+        42.16757,
+        -75.888275
+    ],
+    "Chenango Bridge & Mathews": [
+        42.1684,
+        -75.88521
+    ],
+    "Chenango Bridge & Oak": [
+        42.168745,
+        -75.877815
+    ],
+    "River & Kattelville ": [
+        42.16893,
+        -75.87287
+    ],
+    "River & Palmer ": [
+        42.16832,
+        -75.87007
+    ],
+    "River & Clarendon ": [
+        42.16746,
+        -75.86688
+    ],
+    "River & Mountainview ": [
+        42.16682,
+        -75.8632
+    ],
+    "River & Everett ": [
+        42.16661,
+        -75.86075
+    ],
+    "N Wisconsin & Hodge ": [
+        42.16838,
+        -75.85781
+    ],
+    "River & Poplar Hill ": [
+        42.16623,
+        -75.85636
+    ],
+    "River & Norman ": [
+        42.16677,
+        -75.860755
+    ],
     "Engineering Building": [
-        42.0873059,
-        -75.9679484
+        null,
+        null
     ],
     "Mohawk": [
-        42.8012824,
-        -73.8499098
+        43.01146,
+        -75.00404
     ],
     "Decker Health Services": [
-        40.7326744,
-        -73.9825789
+        null,
+        null
     ],
     "Dickinson": [
-        42.1266752,
-        -75.9022672
+        42.13133,
+        -75.90901
     ],
     "Newing": [
-        42.0885026,
-        -75.9624035
+        null,
+        null
     ],
     "Couper Administration": [
-        42.0895837,
-        -75.9667213
+        null,
+        null
     ],
-    "Parking Garage / Lot D": [
-        42.901137,
-        -73.7009345
+    "Parking Garage & Lot D": [
+        null,
+        null
     ],
     "East Gym": [
-        40.7170894,
-        -73.9863378
+        null,
+        null
     ],
     "Welcome Center": [
-        42.0202324,
-        -75.7799869
+        null,
+        null
     ],
     "West Gym": [
-        42.0917267,
-        -75.9709546
+        null,
+        null
     ],
-    "McGuire / Physical Facilities": [
-        42.0901728,
-        -75.973354
+    "McGuire & Physical Facilities": [
+        null,
+        null
     ],
     "Clearview": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Susquehanna": [
-        42.0767433,
-        -75.823247
+        null,
+        null
     ],
     "Hillside": [
-        40.7078807,
-        -73.7868
+        40.70121,
+        -74.23015
     ],
     "Mountainview": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
-    "Hinman / Academic A": [
-        40.6954245,
-        -73.9276458
+    "Hinman & Academic A": [
+        null,
+        null
     ],
     "University Downtown Center": [
-        42.0957926,
-        -75.9149564
+        null,
+        null
     ],
     "Leroy & Front Streets": [
-        42.1290347,
-        -75.9049979
+        null,
+        null
     ],
     "Murray Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Chestnut Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Laurel Avenue": [
-        42.0955758,
-        -75.93082
+        null,
+        null
     ],
     "Leroy & Beethoven Streets": [
-        42.095405, 
-        -75.934393
+        null,
+        null
     ],
     "Riverside Dr & Beethoven St": [
-        42.0925831,
-        -75.9348362
+        42.09241,
+        -75.9343
     ],
     "Margaret Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Columbus Place": [
-        42.1001055,
-        -75.9550694
+        null,
+        null
     ],
     "Elfred Street": [
-        42.100835,
-        -75.9582355
+        null,
+        null
     ],
     "Ethel Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "University Union": [
-        42.0878148,
-        -75.9669597
+        null,
+        null
     ],
     "State & Hawley Streets": [
-        40.688484,
-        -73.985001
+        null,
+        null
     ],
     "State & Hawley Sts": [
-        42.0877998,
-        -75.9706607
+        null,
+        null
     ],
     "Physical Facilities": [
-        42.0901728,
-        -75.973354
+        null,
+        null
     ],
-    "Bunn Hill / Bunn Hill Access Rd": [
-        42.0906659,
-        -75.9730082
+    "Bunn Hill & Bunn Hill Access Rd": [
+        42.09409,
+        -75.9755
     ],
     "Beethoven & Leroy Streets": [
-        42.095405, 
-        -75.934393
+        null,
+        null
     ],
     "Riverside Dr & Front St": [
-        40.8231887,
-        -73.9558243
+        null,
+        null
     ],
     "Visions Memorial Arena": [
-        42.0957335,
-        -75.9131945
+        null,
+        null
     ],
     "Court & Hawley Streets": [
-        40.688484,
-        -73.985001
+        null,
+        null
     ],
     "Henry & Water Streets": [
-        43.1423143,
-        -77.5677119
+        null,
+        null
     ],
-    "Henry & Chenango Streets - BC Junction Bus Terminal": [
-        42.1008503, 
-        -75.910081
+    "Henry & Chenango Streets  &  BC Junction Bus Terminal": [
+        null,
+        null
     ],
-    "Fayette & Henry Streets - Mirabito Stadium": [
+    "Fayette & Henry Streets  &  Mirabito Stadium": [
         null,
         null
     ],
     "Henry & Liberty Streets": [
-        40.6873143,
-        -73.9980445
-    ],
-    "Webster Street": [
-        40.7243403,
-        -74.0052472
-    ],
-    "Jackson Street": [
-        40.7243403,
-        -74.0052472
-    ],
-    "Tompkins St & Conklin Av": [
-        42.0951758,
-        -75.8933724
-    ],
-    "Alfred Street": [
-        40.7243403,
-        -74.0052472
-    ],
-    "Telegraph Street": [
-        40.7243403,
-        -74.0052472
-    ],
-    "Park Diner - High Street": [
-        40.7246274,
-        -74.004992
-    ],
-    "Livingston Street": [
-        40.7243403,
-        -74.0052472
-    ],
-    "Tremont Avenue": [
-        40.8504099,
-        -73.905227
-    ],
-    "South Washington Street": [
-        40.7243403,
-        -74.0052472
-    ],
-    "BC Junction / Henry & Chenango Streets": [
         null,
         null
     ],
-    "Mirabito Stadium / Henry & Fayette Streets": [
+    "Webster Street": [
+        null,
+        null
+    ],
+    "Jackson Street": [
+        null,
+        null
+    ],
+    "Tompkins St & Conklin Av": [
+        null,
+        null
+    ],
+    "Alfred Street": [
+        null,
+        null
+    ],
+    "Telegraph Street": [
+        null,
+        null
+    ],
+    "Park Diner  &  High Street": [
+        null,
+        null
+    ],
+    "Livingston Street": [
+        null,
+        null
+    ],
+    "Tremont Avenue": [
+        null,
+        null
+    ],
+    "South Washington Street": [
+        null,
+        null
+    ],
+    "BC Junction & Henry & Chenango Streets": [
+        null,
+        null
+    ],
+    "Mirabito Stadium & Henry & Fayette Streets": [
         null,
         null
     ],
     "Hawley & Court Streets": [
-        40.688484,
-        -73.985001
+        null,
+        null
     ],
-    "Innovative Technologies Complex (ITC)": [
-        42.093515,
-        -75.9596282
+    "Innovative Technologies Complex ": [
+        null,
+        null
     ],
-    "UClub / University Plaza (Bus Shelter)": [
+    "UClub & University Plaza ": [
         null,
         null
     ],
     "Meadows": [
-        40.7405689,
-        -73.8428304
-    ],
-    "Hayes": [
-        40.7578513,
-        -73.9878417
-    ],
-    "Oxford Pl & Murray Hill Rd": [
         null,
         null
     ],
+    "Hayes": [
+        null,
+        null
+    ],
+    "Oxford Pl & Murray Hill Rd": [
+        42.088135,
+        -75.95924500000001
+    ],
     "Washington Dr & Lehigh Av": [
-        42.1011575,
-        -76.0477453
+        42.08244,
+        -75.95973
     ],
     "Front & Leroy Streets": [
-        42.1290347,
-        -75.9049979
+        null,
+        null
     ],
     "Mather Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Cedar Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Clarke Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Schiller Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Helen Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Gannett Building": [
-        43.154078,
-        -77.612706
+        null,
+        null
     ],
     "Lester Avenue": [
-        42.1171884,
-        -75.9504704
+        null,
+        null
     ],
     "Nursing School: Jenison & Corliss Avenues": [
         null,
         null
     ],
     "Pharmacy School": [
-        40.7246274,
-        -74.004992
+        null,
+        null
     ],
     "Baldwin Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "St Charles Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "First Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Baker Street": [
-        40.7236473,
-        -74.0032429
+        null,
+        null
     ],
     "Albert Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Nursing School": [
-        40.8404091,
-        -73.9388385
+        null,
+        null
     ],
     "Arthur Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Oak Street & Seminary Ave": [
-        40.7244711,
-        -74.0042985
+        42.096695,
+        -75.92135999999999
     ],
     "Oak & Leroy Streets": [
         null,
         null
     ],
     "Aldi": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Oakdale Commons": [
-        42.1289232,
-        -75.9742083
+        null,
+        null
     ],
     "Wegmans": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
-    "Academic A / Hinman": [
-        40.6954245,
-        -73.9276458
+    "Academic A & Hinman": [
+        null,
+        null
     ],
-    "Chuck E Cheese / Vestal Parkway": [
-        42.096509,
-        -75.9789815
+    "Chuck E Cheese & Vestal Parkway": [
+        null,
+        null
     ],
     "Riviera Ridge Stop #1": [
         null,
@@ -336,95 +1576,95 @@
         null
     ],
     "Hollybrook": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Burris Rd & Rano Blvd": [
+        42.09129,
+        -76.00266500000001
+    ],
+    "Target & Parkway Plaza": [
         null,
         null
     ],
-    "Target / Parkway Plaza": [
-        42.0938074,
-        -76.0016046
-    ],
-    "Barnes & Noble / Town Square Mall Stop #1": [
+    "Barnes & Noble & Town Square Mall Stop #1": [
         null,
         null
     ],
-    "Walmart / Town Square Mall Stop #2": [
+    "Walmart & Town Square Mall Stop #2": [
         null,
         null
     ],
     "The Shoppes at Vestal": [
-        42.0956012,
-        -76.015431
+        null,
+        null
     ],
     "Rail Trail": [
-        39.7221582,
-        -76.6981504
+        null,
+        null
     ],
     "Willow Point": [
-        42.1022971,
-        -75.9904771
+        42.1023,
+        -75.99048
     ],
     "Westminster Gardens": [
-        42.098917,
-        -75.9857429
-    ],
-    "Campus Plaza": [
-        42.0973398,
-        -75.983139
+        null,
+        null
     ],
     "Front Street": [
-        42.1290347,
-        -75.9049979
+        null,
+        null
     ],
     "Crestmont Road": [
-        42.1056131,
-        -75.9418972
+        null,
+        null
     ],
     "Crary Avenue": [
-        42.1083865,
-        -75.9440186
+        null,
+        null
     ],
     "Floral Ave & Main St": [
-        40.7244677,
-        -74.0046873
+        null,
+        null
     ],
     "Cleveland Avenue": [
-        42.1001976,
-        -76.0527423
+        null,
+        null
     ],
     "Burbank Avenue": [
-        42.1022672,
-        -75.9519296
+        null,
+        null
     ],
     "Willow Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Roberts Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Harrison Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "Cook Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
     ],
     "New York Avenue": [
-        40.7244711,
-        -74.0042985
+        null,
+        null
     ],
     "Ackley Avenue": [
-        42.1035335,
-        -75.958513
+        null,
+        null
     ],
     "Matthews Street": [
-        40.7243403,
-        -74.0052472
+        null,
+        null
+    ],
+    "Carroll &  Court\n\u00a0\n": [
+        null,
+        null
     ]
 }
