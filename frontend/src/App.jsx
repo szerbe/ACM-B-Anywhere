@@ -6,7 +6,7 @@ const locations = ["2nd Street", "Abbott Street", "Aberystwyth Place", "Wegmans"
 "Walmart Supercenter", "2 Gannett Dr",
 "Price Chopper", "911 North St",
 "ALDI", "560 Harry L Dr",
-"Boscov's", "11 Court St",
+"Boscov's Binghamton", "11 Court St",
 "DoubleTree by Hilton Hotel Binghamton", "225 Water St",
 "Holiday Inn Binghamton Downtown", "2-8 Hawley St",
 "Cracker Barrel Old Country Store", "876 Front St",
